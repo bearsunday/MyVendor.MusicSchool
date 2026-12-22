@@ -841,8 +841,7 @@ p.replyBody:empty {
   margin-left: 1rem;
 }
 
-.reply-edit > summary,
-details.login-role > summary {
+.reply-edit > summary {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -852,14 +851,12 @@ details.login-role > summary {
   font-weight: 700;
 }
 
-.reply-edit > summary::before,
-details.login-role > summary::before {
+.reply-edit > summary::before {
   content: "▸";
   color: var(--action);
 }
 
-.reply-edit[open] > summary::before,
-details.login-role[open] > summary::before {
+.reply-edit[open] > summary::before {
   content: "▾";
 }
 
@@ -1197,36 +1194,55 @@ details.login-role[open] > summary::before {
   margin-bottom: 1rem;
 }
 
+.login-switch {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  background: var(--staff);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-card);
+}
+
+.login-switch label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.login-switch span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  border-radius: var(--radius-field);
+  font-family: var(--font-round);
+  font-size: var(--step-0);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.login-switch input:checked + span {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.login-switch input:focus-visible + span {
+  outline: 3px solid var(--action);
+  outline-offset: 3px;
+}
+
 .login-role {
-  margin: 0 0 1rem;
   padding: 1rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius-card);
 }
 
-.login-role legend {
-  padding: 0 0.5rem;
-  font-family: var(--font-round);
-  font-size: var(--step-1);
-  font-weight: 700;
-}
-
-.login-guardian {
-  border: 2px solid var(--action);
-}
-
-details.login-role {
-  padding: 0 1rem;
-}
-
-details.login-role > summary {
-  font-family: var(--font-round);
-  font-size: var(--step-1);
-  color: var(--ink);
-}
-
-details.login-role[open] {
-  padding-bottom: 1rem;
+.Login:has(#login-as-guardian:checked) .login-role:not(.login-guardian),
+.Login:has(#login-as-teacher:checked) .login-role:not(.login-teacher),
+.Login:has(#login-as-office:checked) .login-role:not(.login-office) {
+  display: none;
 }
 
 .login-role .message {
