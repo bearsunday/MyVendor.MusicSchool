@@ -46,6 +46,10 @@
             "@setup",
             "@composer bin all install --ansi"
         ],
+        "post-update-cmd": [
+            "@setup",
+            "@composer bin all install --ansi"
+        ],
         "setup": "php bin/setup.php",
         "sqlite:wasm": [
             "rm -f var/db/wasm.sqlite3",
