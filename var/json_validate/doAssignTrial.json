@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doAssignTrial",
+  "description": "体験レッスンに講師と日時を割り当てる",
+  "type": "object",
+  "required": [
+    "trialRequestId",
+    "teacherId",
+    "lessonDate",
+    "startTime"
+  ],
+  "properties": {
+    "trialRequestId": {
+      "type": "string",
+      "pattern": "^tr-[0-9A-Z]{2,}$"
+    },
+    "teacherId": {
+      "type": "string",
+      "pattern": "^tc-[0-9A-Z]{2,}$"
+    },
+    "lessonDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "startTime": {
+      "type": "string",
+      "pattern": "^1[0-9]:(00|30)$"
+    }
+  }
+}

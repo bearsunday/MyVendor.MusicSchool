@@ -1,0 +1,157 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "TeacherWeek",
+    "type": "object",
+    "required": [
+        "week",
+        "lessons",
+        "slots",
+        "leaves"
+    ],
+    "properties": {
+        "week": {
+            "description": "週",
+            "type": "string",
+            "format": "date"
+        },
+        "lessons": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "lessonId",
+                    "lessonDate",
+                    "startTime",
+                    "endTime",
+                    "lessonKind",
+                    "lessonStatus"
+                ],
+                "properties": {
+                    "lessonId": {
+                        "description": "レッスンの番号",
+                        "type": "string",
+                        "pattern": "^(s-st-[0-9A-Z]{2,}-[0-9]{4}-[0-9]{2}-[0-9]{2}|m-sl-[0-9A-Z]{2,}|t-tr-[0-9A-Z]{2,})$"
+                    },
+                    "lessonDate": {
+                        "description": "日付",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "startTime": {
+                        "description": "開始時刻",
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                    },
+                    "endTime": {
+                        "description": "終了時刻",
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                    },
+                    "studentName": {
+                        "description": "生徒の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "lessonKind": {
+                        "description": "レッスンの種別",
+                        "type": "string",
+                        "enum": [
+                            "regular",
+                            "makeup",
+                            "trial"
+                        ]
+                    },
+                    "lessonStatus": {
+                        "description": "レッスンの状態",
+                        "type": "string",
+                        "enum": [
+                            "scheduled",
+                            "absentReported",
+                            "teacherLeave"
+                        ]
+                    },
+                    "attendance": {
+                        "description": "出欠",
+                        "type": "string",
+                        "enum": [
+                            "present",
+                            "absent"
+                        ]
+                    },
+                    "notebookWritten": {
+                        "description": "連絡帳を書いたか",
+                        "type": "boolean"
+                    },
+                    "applicantName": {
+                        "description": "申込者の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                }
+            }
+        },
+        "slots": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "slotId",
+                    "lessonDate",
+                    "startTime",
+                    "endTime",
+                    "booked"
+                ],
+                "properties": {
+                    "slotId": {
+                        "description": "空き枠の番号",
+                        "type": "string",
+                        "pattern": "^sl-[0-9A-Z]{2,}$"
+                    },
+                    "lessonDate": {
+                        "description": "日付",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "startTime": {
+                        "description": "開始時刻",
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                    },
+                    "endTime": {
+                        "description": "終了時刻",
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                    },
+                    "booked": {
+                        "description": "予約済みか",
+                        "type": "boolean"
+                    },
+                    "studentName": {
+                        "description": "生徒の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                }
+            }
+        },
+        "leaves": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "leaveDate"
+                ],
+                "properties": {
+                    "leaveDate": {
+                        "description": "講師が休む日",
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            }
+        }
+    }
+}

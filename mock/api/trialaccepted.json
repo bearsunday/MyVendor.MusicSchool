@@ -1,0 +1,11 @@
+{
+  "message": "体験レッスンの申込を受け付けました。教室から電話でご連絡します。",
+  "_links": {
+    "self": {
+      "href": "/trial-request"
+    },
+    "goTrialForm": {
+      "href": "/trial"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "_links": {
+    "self": {
+      "href": "/login"
+    },
+    "doLoginGuardian": {
+      "href": "/login-guardian"
+    },
+    "doLoginTeacher": {
+      "href": "/login-teacher"
+    },
+    "doLoginOffice": {
+      "href": "/login-office"
+    }
+  }
+}

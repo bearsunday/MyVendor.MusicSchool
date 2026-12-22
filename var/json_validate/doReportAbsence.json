@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doReportAbsence",
+  "description": "休みの連絡",
+  "type": "object",
+  "required": [
+    "lessonId"
+  ],
+  "properties": {
+    "lessonId": {
+      "type": "string",
+      "pattern": "^(s-st-[0-9A-Z]{2,}-[0-9]{4}-[0-9]{2}-[0-9]{2}|m-sl-[0-9A-Z]{2,}|t-tr-[0-9A-Z]{2,})$"
+    }
+  }
+}

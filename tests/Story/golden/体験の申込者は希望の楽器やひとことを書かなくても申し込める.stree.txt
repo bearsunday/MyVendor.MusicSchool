@@ -1,0 +1,30 @@
+link_request get 'app://self/trial-form#link=self:doApplyTrial'
+├── uri: app://self/trial-form
+├── method: GET
+├── links[0]: self:doApplyTrial
+├── resource_request get 'app://self/trial-form'
+│   ├── uri: app://self/trial-form
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/trial-request?applicantName=%E5%B0%8F%E6%9E%97+%E3%81%AF%E3%82%8B%E3%81%8B&applicantPhone=090-7777-8888'
+│   ├── uri: app://self/trial-request
+│   ├── method: PUT
+│   ├── params.applicantName: 小林 はるか
+│   ├── params.applicantPhone: 090-7777-8888
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/trial-accepted'
+│   ├── uri: app://self/trial-accepted
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

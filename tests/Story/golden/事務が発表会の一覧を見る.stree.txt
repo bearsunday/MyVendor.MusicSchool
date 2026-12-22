@@ -1,0 +1,7 @@
+resource_request get 'app://self/recitals'
+├── uri: app://self/recitals
+├── method: GET
+├── replayable: true
+└── close resource_response
+    ├── code: 200
+    └── durationMs: [volatile]

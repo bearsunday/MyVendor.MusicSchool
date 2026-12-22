@@ -1,0 +1,52 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "OfficeRecitals",
+    "type": "object",
+    "required": [
+        "recitals"
+    ],
+    "properties": {
+        "recitals": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "recitalId",
+                    "recitalName",
+                    "recitalAt",
+                    "capacity",
+                    "entryCount"
+                ],
+                "properties": {
+                    "recitalId": {
+                        "description": "発表会の番号",
+                        "type": "string",
+                        "pattern": "^rc-[0-9A-Z]{2,}$"
+                    },
+                    "recitalName": {
+                        "description": "発表会の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 50
+                    },
+                    "recitalAt": {
+                        "description": "発表会の日付と開始時刻",
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]$"
+                    },
+                    "capacity": {
+                        "description": "定員",
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 30
+                    },
+                    "entryCount": {
+                        "description": "申込の人数",
+                        "type": "integer",
+                        "minimum": 0
+                    }
+                }
+            }
+        }
+    }
+}

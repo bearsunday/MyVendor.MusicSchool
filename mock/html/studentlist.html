@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生徒 - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="studentlist.html" class="goStudentList" title="生徒の一覧を見る">生徒の一覧を見る</a>
+      <a href="trialrequests.html" class="goTrialRequests" title="体験の申込を見る">体験の申込を見る</a>
+      <a href="unpaid.html" class="goUnpaid" title="未払いの生徒を見る">未払いの生徒を見る</a>
+      <a href="officerecitals.html" class="goOfficeRecitals" title="発表会の一覧を見る">発表会の一覧を見る</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="StudentList">
+<h1>生徒</h1>
+<form method="get" action="studentlist.html" class="doRegisterStudent">
+<label>生徒の名前 <input type="text" name="studentName" value="" class="studentName" required></label>
+<label>保護者の名前 <input type="text" name="guardianName" value="" class="guardianName" required></label>
+<label>保護者の電話番号 <input type="tel" name="guardianPhone" value="" class="guardianPhone" required></label>
+<label>パスワード <input type="password" name="password" value="" class="password"></label>
+<button type="submit" title="生徒を登録する">生徒を登録する</button></form>
+<ul>
+<li>
+<span class="studentId" hidden>st-01</span>
+<span class="studentName">山田 さくら</span>
+<span class="guardianName">山田 花子</span>
+<span class="guardianPhone">090-1111-2222</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">木曜</span>
+<span class="startTime">15:00</span>
+<time class="enrolledOn" datetime="2025-04-03">2025-04-03</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-01" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-02</span>
+<span class="studentName">山田 はると</span>
+<span class="guardianName">山田 花子</span>
+<span class="guardianPhone">090-1111-2222</span>
+<time class="enrolledOn" datetime="2026-12-20">2026-12-20</time>
+<form method="get" action="studentlist.html" class="doAssignLesson">
+<input type="hidden" name="studentId" value="st-02" class="studentId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>曜日 <select name="weekday" class="weekday"><option value="mon">月曜</option><option value="tue">火曜</option><option value="wed">水曜</option><option value="thu" selected>木曜</option><option value="fri">金曜</option><option value="sat">土曜</option></select></label>
+<label>開始時刻 <input type="time" name="startTime" value="15:00" class="startTime" required></label>
+<button type="submit" title="担当と曜日・時間を決める">担当と曜日・時間を決める</button></form>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-02" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-03</span>
+<span class="studentName">田中 こうき</span>
+<span class="guardianName">田中 一郎</span>
+<span class="guardianPhone">080-3333-4444</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">火曜</span>
+<span class="startTime">16:00</span>
+<time class="enrolledOn" datetime="2025-09-11">2025-09-11</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-03" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-04</span>
+<span class="studentName">伊藤 まゆ</span>
+<span class="guardianName">伊藤 恵</span>
+<span class="guardianPhone">090-5555-6666</span>
+<time class="enrolledOn" datetime="2024-05-07">2024-05-07</time>
+<time class="withdrawnOn" datetime="2026-11-30">2026-11-30</time>
+</li>
+<li>
+<span class="studentId" hidden>st-05</span>
+<span class="studentName">小林 ひな</span>
+<span class="guardianName">小林 健</span>
+<span class="guardianPhone">090-2000-1005</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">火曜</span>
+<span class="startTime">19:00</span>
+<time class="enrolledOn" datetime="2025-06-12">2025-06-12</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-05" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-06</span>
+<span class="studentName">渡辺 そうた</span>
+<span class="guardianName">渡辺 由美</span>
+<span class="guardianPhone">090-2000-1006</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">水曜</span>
+<span class="startTime">17:00</span>
+<time class="enrolledOn" datetime="2025-10-02">2025-10-02</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-06" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-07</span>
+<span class="studentName">佐々木 ゆい</span>
+<span class="guardianName">佐々木 大輔</span>
+<span class="guardianPhone">090-2000-1007</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">火曜</span>
+<span class="startTime">15:30</span>
+<time class="enrolledOn" datetime="2026-02-05">2026-02-05</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-07" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-08</span>
+<span class="studentName">村上 つばさ</span>
+<span class="guardianName">村上 智子</span>
+<span class="guardianPhone">090-2296-1424</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">火曜</span>
+<span class="startTime">18:30</span>
+<time class="enrolledOn" datetime="2026-11-04">2026-11-04</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-08" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-09</span>
+<span class="studentName">小林 りく</span>
+<span class="guardianName">小林 誠</span>
+<span class="guardianPhone">090-2333-1477</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">火曜</span>
+<span class="startTime">16:00</span>
+<time class="enrolledOn" datetime="2026-03-26">2026-03-26</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-09" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-10</span>
+<span class="studentName">山本 しょうた</span>
+<span class="guardianName">山本 裕子</span>
+<span class="guardianPhone">090-2370-1530</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">月曜</span>
+<span class="startTime">19:00</span>
+<time class="enrolledOn" datetime="2026-03-07">2026-03-07</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-10" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-11</span>
+<span class="studentName">森 はると</span>
+<span class="guardianName">森 亮</span>
+<span class="guardianPhone">090-2407-1583</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">土曜</span>
+<span class="startTime">15:00</span>
+<time class="enrolledOn" datetime="2025-09-14">2025-09-14</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-11" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-12</span>
+<span class="studentName">後藤 めい</span>
+<span class="guardianName">後藤 典子</span>
+<span class="guardianPhone">090-2444-1636</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">土曜</span>
+<span class="startTime">18:30</span>
+<time class="enrolledOn" datetime="2026-11-28">2026-11-28</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-12" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-13</span>
+<span class="studentName">田中 はるか</span>
+<span class="guardianName">田中 学</span>
+<span class="guardianPhone">090-2481-1689</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">水曜</span>
+<span class="startTime">15:00</span>
+<time class="enrolledOn" datetime="2025-05-30">2025-05-30</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-13" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-14</span>
+<span class="studentName">加藤 ひな</span>
+<span class="guardianName">加藤 陽子</span>
+<span class="guardianPhone">090-2518-1742</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">土曜</span>
+<span class="startTime">15:30</span>
+<time class="enrolledOn" datetime="2026-09-06">2026-09-06</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-14" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-15</span>
+<span class="studentName">清水 みく</span>
+<span class="guardianName">清水 恵</span>
+<span class="guardianPhone">090-2555-1795</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">金曜</span>
+<span class="startTime">15:30</span>
+<time class="enrolledOn" datetime="2026-05-10">2026-05-10</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-15" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-16</span>
+<span class="studentName">前田 あみ</span>
+<span class="guardianName">前田 健</span>
+<span class="guardianPhone">090-2592-1848</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">火曜</span>
+<span class="startTime">17:00</span>
+<time class="enrolledOn" datetime="2025-06-10">2025-06-10</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-16" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-17</span>
+<span class="studentName">坂本 みお</span>
+<span class="guardianName">坂本 美咲</span>
+<span class="guardianPhone">090-2629-1901</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="weekday">火曜</span>
+<span class="startTime">19:30</span>
+<time class="enrolledOn" datetime="2026-06-09">2026-06-09</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-17" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-18</span>
+<span class="studentName">渡辺 かいと</span>
+<span class="guardianName">渡辺 直樹</span>
+<span class="guardianPhone">090-2666-1954</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">金曜</span>
+<span class="startTime">15:00</span>
+<time class="enrolledOn" datetime="2025-04-29">2025-04-29</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-18" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-19</span>
+<span class="studentName">木村 なつき</span>
+<span class="guardianName">木村 由美</span>
+<span class="guardianPhone">090-2703-2007</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">月曜</span>
+<span class="startTime">16:30</span>
+<time class="enrolledOn" datetime="2025-09-14">2025-09-14</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-19" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-20</span>
+<span class="studentName">阿部 ことは</span>
+<span class="guardianName">阿部 大輔</span>
+<span class="guardianPhone">090-2740-2060</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="weekday">金曜</span>
+<span class="startTime">17:30</span>
+<time class="enrolledOn" datetime="2025-07-14">2025-07-14</time>
+<form method="get" action="studentlist.html" class="doStopLessons">
+<input type="hidden" name="studentId" value="st-20" class="studentId">
+<button type="submit" title="毎週のレッスンを止める">毎週のレッスンを止める</button></form>
+</li>
+</ul>
+<nav><span class="page">1</span> / <span class="lastPage">2</span> <a href="studentlist.html?page=2" class="goStudentList" title="生徒の一覧を見る">次へ</a></nav>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

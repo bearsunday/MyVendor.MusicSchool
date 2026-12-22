@@ -1,0 +1,33 @@
+link_request get 'app://self/unpaid#link=self:doRecordPayment'
+├── uri: app://self/unpaid
+├── method: GET
+├── links[0]: self:doRecordPayment
+├── resource_request get 'app://self/unpaid'
+│   ├── uri: app://self/unpaid
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'app://self/payments?paymentMonth=2026-12&studentId=st-02&amount=8000&paidDate=2026-12-22'
+│   ├── uri: app://self/payments
+│   ├── method: POST
+│   ├── params.paymentMonth: 2026-12
+│   ├── params.studentId: st-02
+│   ├── params.amount: 8000
+│   ├── params.paidDate: 2026-12-22
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 201
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/unpaid?month=2026-12'
+│   ├── uri: app://self/unpaid
+│   ├── method: GET
+│   ├── params.month: 2026-12
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

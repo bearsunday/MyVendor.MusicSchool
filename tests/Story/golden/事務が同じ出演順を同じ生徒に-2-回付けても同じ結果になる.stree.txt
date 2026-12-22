@@ -1,0 +1,58 @@
+link_request get 'app://self/recital-entries#link=self:doOrderRecital,self:doOrderRecital'
+├── uri: app://self/recital-entries
+├── method: GET
+├── links[0]: self:doOrderRecital
+├── links[1]: self:doOrderRecital
+├── resource_request get 'app://self/recital-entries?recitalId=rc-01'
+│   ├── uri: app://self/recital-entries
+│   ├── method: GET
+│   ├── params.recitalId: rc-01
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/recital-order?recitalId=rc-01&performanceOrder%5Bst-05%5D=1&performanceOrder%5Bst-03%5D=2&performanceOrder%5Bst-06%5D=3&performanceOrder%5Bst-08%5D=4&performanceOrder%5Bst-01%5D=5'
+│   ├── uri: app://self/recital-order
+│   ├── method: PUT
+│   ├── params.recitalId: rc-01
+│   ├── params.performanceOrder.st-05: 1
+│   ├── params.performanceOrder.st-03: 2
+│   ├── params.performanceOrder.st-06: 3
+│   ├── params.performanceOrder.st-08: 4
+│   ├── params.performanceOrder.st-01: 5
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/recital-entries?recitalId=rc-01'
+│   ├── uri: app://self/recital-entries
+│   ├── method: GET
+│   ├── params.recitalId: rc-01
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/recital-order?recitalId=rc-01&performanceOrder%5Bst-05%5D=1&performanceOrder%5Bst-03%5D=2&performanceOrder%5Bst-06%5D=3&performanceOrder%5Bst-08%5D=4&performanceOrder%5Bst-01%5D=5'
+│   ├── uri: app://self/recital-order
+│   ├── method: PUT
+│   ├── params.recitalId: rc-01
+│   ├── params.performanceOrder.st-05: 1
+│   ├── params.performanceOrder.st-03: 2
+│   ├── params.performanceOrder.st-06: 3
+│   ├── params.performanceOrder.st-08: 4
+│   ├── params.performanceOrder.st-01: 5
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/recital-entries?recitalId=rc-01'
+│   ├── uri: app://self/recital-entries
+│   ├── method: GET
+│   ├── params.recitalId: rc-01
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

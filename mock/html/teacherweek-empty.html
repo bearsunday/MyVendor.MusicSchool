@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>週のレッスン表（空） - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="teacherweek.html" class="goTeacherWeek" title="週のレッスン表を見る">週のレッスン表を見る</a>
+      <a href="teachernotebooks.html" class="goTeacherNotebooks" title="連絡帳と返事を読む">連絡帳と返事を読む</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="TeacherWeek">
+<h1>週のレッスン表</h1>
+<nav><a href="teacherweek.html?week=2026-12-14" class="goTeacherWeek" title="週のレッスン表を見る">前の週</a> <span class="week">2026-12-21</span> <a href="teacherweek.html?week=2026-12-28" class="goTeacherWeek" title="週のレッスン表を見る">次の週</a></nav>
+<p class="message">この週のレッスンはありません。</p>
+<form method="get" action="teacherweek.html" class="doOfferSlot">
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="空き枠を出す">空き枠を出す</button></form>
+<form method="get" action="teacherweek.html" class="doRegisterLeave">
+<label>講師が休む日 <input type="date" name="leaveDate" value="" class="leaveDate" required></label>
+<button type="submit" title="休む日を登録する">休む日を登録する</button></form>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

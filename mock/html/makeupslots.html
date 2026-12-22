@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>振替の空き枠 - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="guardianschedule.html" class="goGuardianSchedule" title="子どもの予定を見る">子どもの予定を見る</a>
+      <a href="notebooklist.html" class="goNotebookList" title="連絡帳を読む">連絡帳を読む</a>
+      <a href="guardianrecitals.html" class="goGuardianRecitals" title="発表会を見る">発表会を見る</a>
+      <a href="tuitionrecord.html" class="goTuitionRecord" title="月謝の記録を見る">月謝の記録を見る</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="MakeupSlots">
+<h1>振替の空き枠</h1>
+<span class="lessonId" hidden>s-st-01-2026-12-24</span>
+<span class="studentId" hidden>st-01</span>
+<ul>
+<li>
+<span class="slotId" hidden>sl-0105</span>
+<time class="lessonDate" datetime="2026-12-26">2026-12-26</time>
+<span class="startTime">11:00</span>
+<span class="endTime">11:30</span>
+<span class="teacherName">佐藤 先生</span>
+<form method="get" action="guardianschedule.html" class="doBookMakeup">
+<input type="hidden" name="lessonId" value="s-st-01-2026-12-24" class="lessonId"><input type="hidden" name="slotId" value="sl-0105" class="slotId">
+<button type="submit" title="振替を予約する">振替を予約する</button></form>
+</li>
+<li>
+<span class="slotId" hidden>sl-0108</span>
+<time class="lessonDate" datetime="2027-01-05">2027-01-05</time>
+<span class="startTime">16:30</span>
+<span class="endTime">17:00</span>
+<span class="teacherName">鈴木 先生</span>
+<form method="get" action="guardianschedule.html" class="doBookMakeup">
+<input type="hidden" name="lessonId" value="s-st-01-2026-12-24" class="lessonId"><input type="hidden" name="slotId" value="sl-0108" class="slotId">
+<button type="submit" title="振替を予約する">振替を予約する</button></form>
+</li>
+<li>
+<span class="slotId" hidden>sl-0109</span>
+<time class="lessonDate" datetime="2027-01-05">2027-01-05</time>
+<span class="startTime">16:30</span>
+<span class="endTime">17:00</span>
+<span class="teacherName">佐藤 先生</span>
+<form method="get" action="guardianschedule.html" class="doBookMakeup">
+<input type="hidden" name="lessonId" value="s-st-01-2026-12-24" class="lessonId"><input type="hidden" name="slotId" value="sl-0109" class="slotId">
+<button type="submit" title="振替を予約する">振替を予約する</button></form>
+</li>
+</ul>
+<nav><a href="guardianschedule.html?studentId=st-01" class="goGuardianSchedule" title="子どもの予定を見る">子どもの予定を見る</a></nav>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

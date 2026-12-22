@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doLoginGuardian",
+  "description": "ログイン（保護者）",
+  "type": "object",
+  "required": [
+    "loginId",
+    "password"
+  ],
+  "properties": {
+    "loginId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "\\S"
+    },
+    "password": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  }
+}

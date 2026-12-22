@@ -1,0 +1,95 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "TuitionRecord",
+    "type": "object",
+    "required": [
+        "students",
+        "studentId",
+        "studentName",
+        "page",
+        "lastPage",
+        "payments"
+    ],
+    "properties": {
+        "students": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "studentId",
+                    "studentName"
+                ],
+                "properties": {
+                    "studentId": {
+                        "description": "生徒の番号",
+                        "type": "string",
+                        "pattern": "^st-[0-9A-Z]{2,}$"
+                    },
+                    "studentName": {
+                        "description": "生徒の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                }
+            }
+        },
+        "studentId": {
+            "description": "生徒の番号",
+            "type": "string",
+            "pattern": "^st-[0-9A-Z]{2,}$"
+        },
+        "studentName": {
+            "description": "生徒の名前",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "page": {
+            "description": "ページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "lastPage": {
+            "description": "最後のページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "payments": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "paymentMonth",
+                    "paymentState"
+                ],
+                "properties": {
+                    "paymentMonth": {
+                        "description": "対象の月",
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+                    },
+                    "paymentState": {
+                        "description": "入金の状態",
+                        "type": "string",
+                        "enum": [
+                            "paid",
+                            "unpaid"
+                        ]
+                    },
+                    "amount": {
+                        "description": "金額",
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100000
+                    },
+                    "paidDate": {
+                        "description": "入金日",
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            }
+        }
+    }
+}

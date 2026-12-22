@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doRecordPayment",
+  "description": "月謝の記録。1 円以上、100000 円まで",
+  "type": "object",
+  "required": [
+    "studentId",
+    "paymentMonth",
+    "amount",
+    "paidDate"
+  ],
+  "properties": {
+    "studentId": {
+      "type": "string",
+      "pattern": "^st-[0-9A-Z]{2,}$"
+    },
+    "paymentMonth": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+    },
+    "amount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "paidDate": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

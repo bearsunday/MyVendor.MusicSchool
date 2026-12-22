@@ -1,0 +1,7 @@
+resource_request get 'app://self/trial-requests'
+├── uri: app://self/trial-requests
+├── method: GET
+├── replayable: true
+└── close resource_response
+    ├── code: 200
+    └── durationMs: [volatile]

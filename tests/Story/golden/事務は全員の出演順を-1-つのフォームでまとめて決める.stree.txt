@@ -1,0 +1,43 @@
+link_request get 'app://self/recital-entries#link=self:doOrderRecital'
+├── uri: app://self/recital-entries
+├── method: GET
+├── links[0]: self:doOrderRecital
+├── resource_request get 'app://self/recital-entries?recitalId=rc-01'
+│   ├── uri: app://self/recital-entries
+│   ├── method: GET
+│   ├── params.recitalId: rc-01
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/recital-order?recitalId=rc-01&performanceOrder%5Bst-05%5D=12&performanceOrder%5Bst-03%5D=11&performanceOrder%5Bst-06%5D=10&performanceOrder%5Bst-08%5D=9&performanceOrder%5Bst-01%5D=8&performanceOrder%5Bst-09%5D=7&performanceOrder%5Bst-10%5D=6&performanceOrder%5Bst-11%5D=5&performanceOrder%5Bst-12%5D=4&performanceOrder%5Bst-13%5D=3&performanceOrder%5Bst-14%5D=2&performanceOrder%5Bst-15%5D=1'
+│   ├── uri: app://self/recital-order
+│   ├── method: PUT
+│   ├── params.recitalId: rc-01
+│   ├── params.performanceOrder.st-05: 12
+│   ├── params.performanceOrder.st-03: 11
+│   ├── params.performanceOrder.st-06: 10
+│   ├── params.performanceOrder.st-08: 9
+│   ├── params.performanceOrder.st-01: 8
+│   ├── params.performanceOrder.st-09: 7
+│   ├── params.performanceOrder.st-10: 6
+│   ├── params.performanceOrder.st-11: 5
+│   ├── params.performanceOrder.st-12: 4
+│   ├── params.performanceOrder.st-13: 3
+│   ├── params.performanceOrder.st-14: 2
+│   ├── params.performanceOrder.st-15: 1
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/recital-entries?recitalId=rc-01'
+│   ├── uri: app://self/recital-entries
+│   ├── method: GET
+│   ├── params.recitalId: rc-01
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

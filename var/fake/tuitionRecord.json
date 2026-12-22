@@ -1,0 +1,136 @@
+{
+    "students": [
+        {
+            "studentId": "st-01",
+            "studentName": "山田 さくら"
+        },
+        {
+            "studentId": "st-02",
+            "studentName": "山田 はると"
+        }
+    ],
+    "studentId": "st-01",
+    "studentName": "山田 さくら",
+    "page": 1,
+    "lastPage": 2,
+    "payments": [
+        {
+            "paymentMonth": "2026-12",
+            "paymentState": "unpaid"
+        },
+        {
+            "paymentMonth": "2026-11",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-11-02"
+        },
+        {
+            "paymentMonth": "2026-10",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-10-02"
+        },
+        {
+            "paymentMonth": "2026-09",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-09-02"
+        },
+        {
+            "paymentMonth": "2026-08",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-08-02"
+        },
+        {
+            "paymentMonth": "2026-07",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-07-02"
+        },
+        {
+            "paymentMonth": "2026-06",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-06-02"
+        },
+        {
+            "paymentMonth": "2026-05",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-05-02"
+        },
+        {
+            "paymentMonth": "2026-04",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-04-02"
+        },
+        {
+            "paymentMonth": "2026-03",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-03-02"
+        },
+        {
+            "paymentMonth": "2026-02",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-02-02"
+        },
+        {
+            "paymentMonth": "2026-01",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2026-01-02"
+        },
+        {
+            "paymentMonth": "2025-12",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-12-02"
+        },
+        {
+            "paymentMonth": "2025-11",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-11-02"
+        },
+        {
+            "paymentMonth": "2025-10",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-10-02"
+        },
+        {
+            "paymentMonth": "2025-09",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-09-02"
+        },
+        {
+            "paymentMonth": "2025-08",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-08-02"
+        },
+        {
+            "paymentMonth": "2025-07",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-07-02"
+        },
+        {
+            "paymentMonth": "2025-06",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-06-02"
+        },
+        {
+            "paymentMonth": "2025-05",
+            "paymentState": "paid",
+            "amount": 8000,
+            "paidDate": "2025-05-02"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doRegisterLeave",
+  "description": "休む日を登録する",
+  "type": "object",
+  "required": [
+    "leaveDate"
+  ],
+  "properties": {
+    "leaveDate": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

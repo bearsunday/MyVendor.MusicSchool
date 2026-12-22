@@ -1,0 +1,123 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "GuardianRecitals",
+    "type": "object",
+    "required": [
+        "students",
+        "studentId",
+        "studentName",
+        "recitals"
+    ],
+    "properties": {
+        "students": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "studentId",
+                    "studentName"
+                ],
+                "properties": {
+                    "studentId": {
+                        "description": "生徒の番号",
+                        "type": "string",
+                        "pattern": "^st-[0-9A-Z]{2,}$"
+                    },
+                    "studentName": {
+                        "description": "生徒の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                }
+            }
+        },
+        "studentId": {
+            "description": "生徒の番号",
+            "type": "string",
+            "pattern": "^st-[0-9A-Z]{2,}$"
+        },
+        "studentName": {
+            "description": "生徒の名前",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "recitals": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "recitalId",
+                    "recitalName",
+                    "recitalAt",
+                    "capacity",
+                    "entryCount",
+                    "entries"
+                ],
+                "properties": {
+                    "recitalId": {
+                        "description": "発表会の番号",
+                        "type": "string",
+                        "pattern": "^rc-[0-9A-Z]{2,}$"
+                    },
+                    "recitalName": {
+                        "description": "発表会の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 50
+                    },
+                    "recitalAt": {
+                        "description": "発表会の日付と開始時刻",
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]$"
+                    },
+                    "capacity": {
+                        "description": "定員",
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 30
+                    },
+                    "entryCount": {
+                        "description": "申込の人数",
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "entries": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": [
+                                "studentId",
+                                "studentName",
+                                "applied"
+                            ],
+                            "properties": {
+                                "studentId": {
+                                    "description": "生徒の番号",
+                                    "type": "string",
+                                    "pattern": "^st-[0-9A-Z]{2,}$"
+                                },
+                                "studentName": {
+                                    "description": "生徒の名前",
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 20
+                                },
+                                "applied": {
+                                    "description": "申込済みか",
+                                    "type": "boolean"
+                                },
+                                "performanceOrder": {
+                                    "description": "出演順",
+                                    "type": "integer",
+                                    "minimum": 1
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

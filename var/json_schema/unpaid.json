@@ -1,0 +1,66 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Unpaid",
+    "type": "object",
+    "required": [
+        "month",
+        "page",
+        "lastPage",
+        "students"
+    ],
+    "properties": {
+        "month": {
+            "description": "月",
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "page": {
+            "description": "ページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "lastPage": {
+            "description": "最後のページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "students": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "studentId",
+                    "studentName",
+                    "guardianName",
+                    "guardianPhone"
+                ],
+                "properties": {
+                    "studentId": {
+                        "description": "生徒の番号",
+                        "type": "string",
+                        "pattern": "^st-[0-9A-Z]{2,}$"
+                    },
+                    "studentName": {
+                        "description": "生徒の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "guardianName": {
+                        "description": "保護者の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "guardianPhone": {
+                        "description": "保護者の電話番号",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20,
+                        "pattern": "^[0-9-]+$"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doWriteNotebook",
+  "description": "連絡帳を書く。必ず書く、500 文字まで",
+  "type": "object",
+  "required": [
+    "lessonId",
+    "notebookBody"
+  ],
+  "properties": {
+    "lessonId": {
+      "type": "string",
+      "pattern": "^(s-st-[0-9A-Z]{2,}-[0-9]{4}-[0-9]{2}-[0-9]{2}|m-sl-[0-9A-Z]{2,}|t-tr-[0-9A-Z]{2,})$"
+    },
+    "notebookBody": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "pattern": "\\S"
+    }
+  }
+}

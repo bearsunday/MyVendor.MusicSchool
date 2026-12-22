@@ -1,0 +1,22 @@
+link_request get 'app://self/guardian-schedule#link=self:goMakeupSlots'
+├── uri: app://self/guardian-schedule
+├── method: GET
+├── links[0]: self:goMakeupSlots
+├── resource_request get 'app://self/guardian-schedule'
+│   ├── uri: app://self/guardian-schedule
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/makeup-slots?lessonId=s-st-01-2026-12-24'
+│   ├── uri: app://self/makeup-slots
+│   ├── method: GET
+│   ├── params.lessonId: s-st-01-2026-12-24
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

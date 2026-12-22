@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>未払いの生徒 - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="studentlist.html" class="goStudentList" title="生徒の一覧を見る">生徒の一覧を見る</a>
+      <a href="trialrequests.html" class="goTrialRequests" title="体験の申込を見る">体験の申込を見る</a>
+      <a href="unpaid.html" class="goUnpaid" title="未払いの生徒を見る">未払いの生徒を見る</a>
+      <a href="officerecitals.html" class="goOfficeRecitals" title="発表会の一覧を見る">発表会の一覧を見る</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="Unpaid">
+<h1>未払いの生徒</h1>
+<form method="get" action="unpaid.html" class="goUnpaid">
+<label>月 <input type="month" name="month" value="2026-12" class="month"></label>
+<button type="submit" title="未払いの生徒を見る">表示</button></form>
+<ul>
+<li>
+<span class="studentId" hidden>st-01</span>
+<span class="studentName">山田 さくら</span>
+<span class="guardianName">山田 花子</span>
+<span class="guardianPhone">090-1111-2222</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-01" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-02</span>
+<span class="studentName">山田 はると</span>
+<span class="guardianName">山田 花子</span>
+<span class="guardianPhone">090-1111-2222</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-02" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-07</span>
+<span class="studentName">佐々木 ゆい</span>
+<span class="guardianName">佐々木 大輔</span>
+<span class="guardianPhone">090-2000-1007</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-07" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-08</span>
+<span class="studentName">村上 つばさ</span>
+<span class="guardianName">村上 智子</span>
+<span class="guardianPhone">090-2296-1424</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-08" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-09</span>
+<span class="studentName">小林 りく</span>
+<span class="guardianName">小林 誠</span>
+<span class="guardianPhone">090-2333-1477</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-09" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-10</span>
+<span class="studentName">山本 しょうた</span>
+<span class="guardianName">山本 裕子</span>
+<span class="guardianPhone">090-2370-1530</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-10" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-11</span>
+<span class="studentName">森 はると</span>
+<span class="guardianName">森 亮</span>
+<span class="guardianPhone">090-2407-1583</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-11" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-12</span>
+<span class="studentName">後藤 めい</span>
+<span class="guardianName">後藤 典子</span>
+<span class="guardianPhone">090-2444-1636</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-12" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-13</span>
+<span class="studentName">田中 はるか</span>
+<span class="guardianName">田中 学</span>
+<span class="guardianPhone">090-2481-1689</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-13" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-14</span>
+<span class="studentName">加藤 ひな</span>
+<span class="guardianName">加藤 陽子</span>
+<span class="guardianPhone">090-2518-1742</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-14" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-15</span>
+<span class="studentName">清水 みく</span>
+<span class="guardianName">清水 恵</span>
+<span class="guardianPhone">090-2555-1795</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-15" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-16</span>
+<span class="studentName">前田 あみ</span>
+<span class="guardianName">前田 健</span>
+<span class="guardianPhone">090-2592-1848</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-16" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-17</span>
+<span class="studentName">坂本 みお</span>
+<span class="guardianName">坂本 美咲</span>
+<span class="guardianPhone">090-2629-1901</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-17" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-18</span>
+<span class="studentName">渡辺 かいと</span>
+<span class="guardianName">渡辺 直樹</span>
+<span class="guardianPhone">090-2666-1954</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-18" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-19</span>
+<span class="studentName">木村 なつき</span>
+<span class="guardianName">木村 由美</span>
+<span class="guardianPhone">090-2703-2007</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-19" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-20</span>
+<span class="studentName">阿部 ことは</span>
+<span class="guardianName">阿部 大輔</span>
+<span class="guardianPhone">090-2740-2060</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-20" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-21</span>
+<span class="studentName">近藤 あかり</span>
+<span class="guardianName">近藤 真理</span>
+<span class="guardianPhone">090-2777-2113</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-21" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-22</span>
+<span class="studentName">佐々木 こうき</span>
+<span class="guardianName">佐々木 浩</span>
+<span class="guardianPhone">090-2814-2166</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-22" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-23</span>
+<span class="studentName">松本 れん</span>
+<span class="guardianName">松本 智子</span>
+<span class="guardianPhone">090-2851-2219</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-23" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+<li>
+<span class="studentId" hidden>st-24</span>
+<span class="studentName">池田 りお</span>
+<span class="guardianName">池田 誠</span>
+<span class="guardianPhone">090-2888-2272</span>
+<form method="get" action="unpaid.html" class="doRecordPayment">
+<input type="hidden" name="studentId" value="st-24" class="studentId"><input type="hidden" name="paymentMonth" value="2026-12" class="paymentMonth">
+<label>金額 <input type="number" name="amount" value="8000" class="amount" required></label>
+<label>入金日 <input type="date" name="paidDate" value="2026-12-22" class="paidDate" required></label>
+<button type="submit" title="入金を記録する">入金を記録する</button></form>
+</li>
+</ul>
+<nav><span class="page">1</span> / <span class="lastPage">2</span> <a href="unpaid.html?page=2" class="goUnpaid" title="未払いの生徒を見る">次へ</a></nav>
+<nav><a href="studentlist.html" class="goStudentList" title="生徒の一覧を見る">生徒の一覧を見る</a></nav>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

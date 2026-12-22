@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>子どもの予定 - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="guardianschedule.html" class="goGuardianSchedule" title="子どもの予定を見る">子どもの予定を見る</a>
+      <a href="notebooklist.html" class="goNotebookList" title="連絡帳を読む">連絡帳を読む</a>
+      <a href="guardianrecitals.html" class="goGuardianRecitals" title="発表会を見る">発表会を見る</a>
+      <a href="tuitionrecord.html" class="goTuitionRecord" title="月謝の記録を見る">月謝の記録を見る</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="GuardianSchedule">
+<nav><a href="guardianschedule.html?studentId=st-01" class="goGuardianSchedule" title="子どもの予定を見る">山田 さくら</a> <a href="guardianschedule.html?studentId=st-02" class="goGuardianSchedule" title="子どもの予定を見る">山田 はると</a></nav>
+<span class="studentId" hidden>st-01</span>
+<h1 class="studentName">山田 さくら</h1>
+<ul>
+<li>
+<span class="lessonId" hidden>s-st-01-2026-12-24</span>
+<time class="lessonDate" datetime="2026-12-24">2026-12-24</time>
+<span class="startTime">15:00</span>
+<span class="endTime">15:30</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="lessonKind">通常</span>
+<span class="lessonStatus">休みの連絡あり</span>
+<time class="makeupUntil" datetime="2027-01-07">2027-01-07</time>
+<a href="makeupslots.html?lessonId=s-st-01-2026-12-24" class="goMakeupSlots" title="振替の空き枠を見る">振替の空き枠を見る</a>
+</li>
+<li>
+<span class="lessonId" hidden>m-sl-0107</span>
+<time class="lessonDate" datetime="2026-12-28">2026-12-28</time>
+<span class="startTime">17:00</span>
+<span class="endTime">17:30</span>
+<span class="teacherName">鈴木 先生</span>
+<span class="lessonKind">振替</span>
+<span class="lessonStatus">予定どおり</span>
+<form method="get" action="guardianschedule.html" class="doCancelMakeup">
+<input type="hidden" name="lessonId" value="m-sl-0107" class="lessonId">
+<button type="submit" title="振替を取り消す">振替を取り消す</button></form>
+</li>
+<li>
+<span class="lessonId" hidden>s-st-01-2026-12-31</span>
+<time class="lessonDate" datetime="2026-12-31">2026-12-31</time>
+<span class="startTime">15:00</span>
+<span class="endTime">15:30</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="lessonKind">通常</span>
+<span class="lessonStatus">予定どおり</span>
+<form method="get" action="guardianschedule.html" class="doReportAbsence">
+<input type="hidden" name="lessonId" value="s-st-01-2026-12-31" class="lessonId">
+<button type="submit" title="レッスンを休むと連絡する">レッスンを休むと連絡する</button></form>
+</li>
+<li>
+<span class="lessonId" hidden>s-st-01-2027-01-07</span>
+<time class="lessonDate" datetime="2027-01-07">2027-01-07</time>
+<span class="startTime">15:00</span>
+<span class="endTime">15:30</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="lessonKind">通常</span>
+<span class="lessonStatus">講師の都合で休み</span>
+<time class="makeupUntil" datetime="2027-01-21">2027-01-21</time>
+<a href="makeupslots.html?lessonId=s-st-01-2027-01-07" class="goMakeupSlots" title="振替の空き枠を見る">振替の空き枠を見る</a>
+</li>
+<li>
+<span class="lessonId" hidden>s-st-01-2027-01-14</span>
+<time class="lessonDate" datetime="2027-01-14">2027-01-14</time>
+<span class="startTime">15:00</span>
+<span class="endTime">15:30</span>
+<span class="teacherName">佐藤 先生</span>
+<span class="lessonKind">通常</span>
+<span class="lessonStatus">予定どおり</span>
+<form method="get" action="guardianschedule.html" class="doReportAbsence">
+<input type="hidden" name="lessonId" value="s-st-01-2027-01-14" class="lessonId">
+<button type="submit" title="レッスンを休むと連絡する">レッスンを休むと連絡する</button></form>
+</li>
+</ul>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

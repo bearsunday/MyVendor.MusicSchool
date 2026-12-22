@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>発表会 - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="guardianschedule.html" class="goGuardianSchedule" title="子どもの予定を見る">子どもの予定を見る</a>
+      <a href="notebooklist.html" class="goNotebookList" title="連絡帳を読む">連絡帳を読む</a>
+      <a href="guardianrecitals.html" class="goGuardianRecitals" title="発表会を見る">発表会を見る</a>
+      <a href="tuitionrecord.html" class="goTuitionRecord" title="月謝の記録を見る">月謝の記録を見る</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="GuardianRecitals">
+<nav><a href="guardianrecitals.html?studentId=st-01" class="goGuardianRecitals" title="発表会を見る">山田 さくら</a> <a href="guardianrecitals.html?studentId=st-02" class="goGuardianRecitals" title="発表会を見る">山田 はると</a></nav>
+<span class="studentId" hidden>st-01</span>
+<h1 class="studentName">山田 さくら</h1>
+<ul>
+<li>
+<span class="recitalId" hidden>rc-01</span>
+<h2 class="recitalName">春の発表会</h2>
+<time class="recitalAt" datetime="2027-03-21T13:00">2027-03-21T13:00</time>
+<span class="capacity">20</span>
+<span class="entryCount">12</span>
+<ul>
+<li>
+<span class="studentId" hidden>st-01</span>
+<span class="studentName">山田 さくら</span>
+<span class="applied">申込済み</span>
+<span class="performanceOrder">5</span>
+</li>
+</ul>
+</li>
+<li>
+<span class="recitalId" hidden>rc-02</span>
+<h2 class="recitalName">夏の発表会</h2>
+<time class="recitalAt" datetime="2027-07-18T13:00">2027-07-18T13:00</time>
+<span class="capacity">20</span>
+<span class="entryCount">0</span>
+<ul>
+<li>
+<span class="studentId" hidden>st-01</span>
+<span class="studentName">山田 さくら</span>
+<span class="applied">未申込</span>
+<form method="get" action="guardianrecitals.html" class="doApplyRecital">
+<input type="hidden" name="recitalId" value="rc-02" class="recitalId"><input type="hidden" name="studentId" value="st-01" class="studentId">
+<button type="submit" title="発表会に申し込む">発表会に申し込む</button></form>
+</li>
+</ul>
+</li>
+</ul>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

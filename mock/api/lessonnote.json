@@ -1,0 +1,19 @@
+{
+  "lessonId": "s-st-03-2026-12-22",
+  "studentName": "田中 こうき",
+  "lessonDate": "2026-12-22",
+  "notebookBody": "今日は姿勢を中心に練習しました。",
+  "_links": {
+    "self": {
+      "href": "/lesson-note"
+    },
+    "doWriteNotebook": {
+      "href": "/notebook{?lessonId}",
+      "templated": true
+    },
+    "goTeacherWeek": {
+      "href": "/teacher-week{?week}",
+      "templated": true
+    }
+  }
+}

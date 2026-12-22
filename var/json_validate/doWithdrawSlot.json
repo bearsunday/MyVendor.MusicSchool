@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doWithdrawSlot",
+  "description": "空き枠を引っ込める",
+  "type": "object",
+  "required": [
+    "slotId"
+  ],
+  "properties": {
+    "slotId": {
+      "type": "string",
+      "pattern": "^sl-[0-9A-Z]{2,}$"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "TrialRequests",
+    "type": "object",
+    "required": [
+        "page",
+        "lastPage",
+        "requests"
+    ],
+    "properties": {
+        "page": {
+            "description": "ページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "lastPage": {
+            "description": "最後のページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "requests": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "trialRequestId",
+                    "applicantName",
+                    "applicantPhone",
+                    "assigned"
+                ],
+                "properties": {
+                    "trialRequestId": {
+                        "description": "体験の申込の番号",
+                        "type": "string",
+                        "pattern": "^tr-[0-9A-Z]{2,}$"
+                    },
+                    "applicantName": {
+                        "description": "申込者の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "applicantPhone": {
+                        "description": "申込者の電話番号",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20,
+                        "pattern": "^[0-9-]+$"
+                    },
+                    "applicantNote": {
+                        "description": "希望の楽器やひとこと",
+                        "type": "string",
+                        "maxLength": 100
+                    },
+                    "assigned": {
+                        "description": "割り当て済みか",
+                        "type": "boolean"
+                    },
+                    "teacherName": {
+                        "description": "講師の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "lessonDate": {
+                        "description": "日付",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "startTime": {
+                        "description": "開始時刻",
+                        "type": "string",
+                        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+                    }
+                }
+            }
+        }
+    }
+}

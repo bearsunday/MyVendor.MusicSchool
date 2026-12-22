@@ -1,0 +1,47 @@
+link_request get 'app://self/students#link=self:doStopLessons,self:doStopLessons'
+├── uri: app://self/students
+├── method: GET
+├── links[0]: self:doStopLessons
+├── links[1]: self:doStopLessons
+├── resource_request get 'app://self/students'
+│   ├── uri: app://self/students
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/student-withdrawal?studentId=st-03'
+│   ├── uri: app://self/student-withdrawal
+│   ├── method: PUT
+│   ├── params.studentId: st-03
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/students?page=1'
+│   ├── uri: app://self/students
+│   ├── method: GET
+│   ├── params.page: 1
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/student-withdrawal?studentId=st-03'
+│   ├── uri: app://self/student-withdrawal
+│   ├── method: PUT
+│   ├── params.studentId: st-03
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/students?page=1'
+│   ├── uri: app://self/students
+│   ├── method: GET
+│   ├── params.page: 1
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

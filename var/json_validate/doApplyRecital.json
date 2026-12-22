@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doApplyRecital",
+  "description": "発表会の申込",
+  "type": "object",
+  "required": [
+    "recitalId",
+    "studentId"
+  ],
+  "properties": {
+    "recitalId": {
+      "type": "string",
+      "pattern": "^rc-[0-9A-Z]{2,}$"
+    },
+    "studentId": {
+      "type": "string",
+      "pattern": "^st-[0-9A-Z]{2,}$"
+    }
+  }
+}

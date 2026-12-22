@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<apidoc
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="./vendor/bear/api-doc/apidoc.xsd">
+    <appName>Music\School</appName>
+    <scheme>app</scheme>
+    <docDir>docs/apidoc</docDir>
+    <format>html,openapi,llms,bindings</format>
+    <title>Music.School API</title>
+    <description>A small music school's tool for guardians, teachers and the office: lessons, make-up bookings, notebooks, recitals, tuition and trial requests.</description>
+    <alps>alps.json</alps>
+</apidoc>

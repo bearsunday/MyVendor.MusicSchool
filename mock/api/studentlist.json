@@ -1,0 +1,234 @@
+{
+  "page": 1,
+  "lastPage": 2,
+  "students": [
+    {
+      "studentId": "st-01",
+      "studentName": "山田 さくら",
+      "guardianName": "山田 花子",
+      "guardianPhone": "090-1111-2222",
+      "teacherName": "佐藤 先生",
+      "weekday": "thu",
+      "startTime": "15:00",
+      "enrolledOn": "2025-04-03"
+    },
+    {
+      "studentId": "st-02",
+      "studentName": "山田 はると",
+      "guardianName": "山田 花子",
+      "guardianPhone": "090-1111-2222",
+      "enrolledOn": "2026-12-20"
+    },
+    {
+      "studentId": "st-03",
+      "studentName": "田中 こうき",
+      "guardianName": "田中 一郎",
+      "guardianPhone": "080-3333-4444",
+      "teacherName": "佐藤 先生",
+      "weekday": "tue",
+      "startTime": "16:00",
+      "enrolledOn": "2025-09-11"
+    },
+    {
+      "studentId": "st-04",
+      "studentName": "伊藤 まゆ",
+      "guardianName": "伊藤 恵",
+      "guardianPhone": "090-5555-6666",
+      "enrolledOn": "2024-05-07",
+      "withdrawnOn": "2026-11-30"
+    },
+    {
+      "studentId": "st-05",
+      "studentName": "小林 ひな",
+      "guardianName": "小林 健",
+      "guardianPhone": "090-2000-1005",
+      "teacherName": "鈴木 先生",
+      "weekday": "tue",
+      "startTime": "19:00",
+      "enrolledOn": "2025-06-12"
+    },
+    {
+      "studentId": "st-06",
+      "studentName": "渡辺 そうた",
+      "guardianName": "渡辺 由美",
+      "guardianPhone": "090-2000-1006",
+      "teacherName": "佐藤 先生",
+      "weekday": "wed",
+      "startTime": "17:00",
+      "enrolledOn": "2025-10-02"
+    },
+    {
+      "studentId": "st-07",
+      "studentName": "佐々木 ゆい",
+      "guardianName": "佐々木 大輔",
+      "guardianPhone": "090-2000-1007",
+      "teacherName": "鈴木 先生",
+      "weekday": "tue",
+      "startTime": "15:30",
+      "enrolledOn": "2026-02-05"
+    },
+    {
+      "studentId": "st-08",
+      "studentName": "村上 つばさ",
+      "guardianName": "村上 智子",
+      "guardianPhone": "090-2296-1424",
+      "teacherName": "鈴木 先生",
+      "weekday": "tue",
+      "startTime": "18:30",
+      "enrolledOn": "2026-11-04"
+    },
+    {
+      "studentId": "st-09",
+      "studentName": "小林 りく",
+      "guardianName": "小林 誠",
+      "guardianPhone": "090-2333-1477",
+      "teacherName": "鈴木 先生",
+      "weekday": "tue",
+      "startTime": "16:00",
+      "enrolledOn": "2026-03-26"
+    },
+    {
+      "studentId": "st-10",
+      "studentName": "山本 しょうた",
+      "guardianName": "山本 裕子",
+      "guardianPhone": "090-2370-1530",
+      "teacherName": "佐藤 先生",
+      "weekday": "mon",
+      "startTime": "19:00",
+      "enrolledOn": "2026-03-07"
+    },
+    {
+      "studentId": "st-11",
+      "studentName": "森 はると",
+      "guardianName": "森 亮",
+      "guardianPhone": "090-2407-1583",
+      "teacherName": "鈴木 先生",
+      "weekday": "sat",
+      "startTime": "15:00",
+      "enrolledOn": "2025-09-14"
+    },
+    {
+      "studentId": "st-12",
+      "studentName": "後藤 めい",
+      "guardianName": "後藤 典子",
+      "guardianPhone": "090-2444-1636",
+      "teacherName": "佐藤 先生",
+      "weekday": "sat",
+      "startTime": "18:30",
+      "enrolledOn": "2026-11-28"
+    },
+    {
+      "studentId": "st-13",
+      "studentName": "田中 はるか",
+      "guardianName": "田中 学",
+      "guardianPhone": "090-2481-1689",
+      "teacherName": "鈴木 先生",
+      "weekday": "wed",
+      "startTime": "15:00",
+      "enrolledOn": "2025-05-30"
+    },
+    {
+      "studentId": "st-14",
+      "studentName": "加藤 ひな",
+      "guardianName": "加藤 陽子",
+      "guardianPhone": "090-2518-1742",
+      "teacherName": "佐藤 先生",
+      "weekday": "sat",
+      "startTime": "15:30",
+      "enrolledOn": "2026-09-06"
+    },
+    {
+      "studentId": "st-15",
+      "studentName": "清水 みく",
+      "guardianName": "清水 恵",
+      "guardianPhone": "090-2555-1795",
+      "teacherName": "鈴木 先生",
+      "weekday": "fri",
+      "startTime": "15:30",
+      "enrolledOn": "2026-05-10"
+    },
+    {
+      "studentId": "st-16",
+      "studentName": "前田 あみ",
+      "guardianName": "前田 健",
+      "guardianPhone": "090-2592-1848",
+      "teacherName": "佐藤 先生",
+      "weekday": "tue",
+      "startTime": "17:00",
+      "enrolledOn": "2025-06-10"
+    },
+    {
+      "studentId": "st-17",
+      "studentName": "坂本 みお",
+      "guardianName": "坂本 美咲",
+      "guardianPhone": "090-2629-1901",
+      "teacherName": "鈴木 先生",
+      "weekday": "tue",
+      "startTime": "19:30",
+      "enrolledOn": "2026-06-09"
+    },
+    {
+      "studentId": "st-18",
+      "studentName": "渡辺 かいと",
+      "guardianName": "渡辺 直樹",
+      "guardianPhone": "090-2666-1954",
+      "teacherName": "佐藤 先生",
+      "weekday": "fri",
+      "startTime": "15:00",
+      "enrolledOn": "2025-04-29"
+    },
+    {
+      "studentId": "st-19",
+      "studentName": "木村 なつき",
+      "guardianName": "木村 由美",
+      "guardianPhone": "090-2703-2007",
+      "teacherName": "佐藤 先生",
+      "weekday": "mon",
+      "startTime": "16:30",
+      "enrolledOn": "2025-09-14"
+    },
+    {
+      "studentId": "st-20",
+      "studentName": "阿部 ことは",
+      "guardianName": "阿部 大輔",
+      "guardianPhone": "090-2740-2060",
+      "teacherName": "佐藤 先生",
+      "weekday": "fri",
+      "startTime": "17:30",
+      "enrolledOn": "2025-07-14"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "/students"
+    },
+    "goStudentList": {
+      "href": "/students{?page}",
+      "templated": true
+    },
+    "doRegisterStudent": {
+      "href": "/students"
+    },
+    "doAssignLesson": {
+      "href": "/student-lesson"
+    },
+    "doStopLessons": {
+      "href": "/student-withdrawal{?studentId}",
+      "templated": true
+    },
+    "goTrialRequests": {
+      "href": "/trial-requests{?page}",
+      "templated": true
+    },
+    "goUnpaid": {
+      "href": "/unpaid{?month,page}",
+      "templated": true
+    },
+    "goOfficeRecitals": {
+      "href": "/recitals"
+    },
+    "doLogout": {
+      "href": "/logout"
+    }
+  }
+}

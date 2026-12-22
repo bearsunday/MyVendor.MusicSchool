@@ -1,0 +1,15 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "MakeupBooked",
+    "type": "object",
+    "required": [
+        "lessonId"
+    ],
+    "properties": {
+        "lessonId": {
+            "description": "予約された振替のレッスンの番号",
+            "type": "string",
+            "pattern": "^m-sl-[0-9A-Z]{2,}$"
+        }
+    }
+}

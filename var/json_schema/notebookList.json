@@ -1,0 +1,101 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "NotebookList",
+    "type": "object",
+    "required": [
+        "students",
+        "studentId",
+        "studentName",
+        "page",
+        "lastPage",
+        "notebooks"
+    ],
+    "properties": {
+        "students": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "studentId",
+                    "studentName"
+                ],
+                "properties": {
+                    "studentId": {
+                        "description": "生徒の番号",
+                        "type": "string",
+                        "pattern": "^st-[0-9A-Z]{2,}$"
+                    },
+                    "studentName": {
+                        "description": "生徒の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    }
+                }
+            }
+        },
+        "studentId": {
+            "description": "生徒の番号",
+            "type": "string",
+            "pattern": "^st-[0-9A-Z]{2,}$"
+        },
+        "studentName": {
+            "description": "生徒の名前",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+        },
+        "page": {
+            "description": "ページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "lastPage": {
+            "description": "最後のページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "notebooks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "lessonId",
+                    "lessonDate",
+                    "teacherName",
+                    "notebookBody"
+                ],
+                "properties": {
+                    "lessonId": {
+                        "description": "レッスンの番号",
+                        "type": "string",
+                        "pattern": "^(s-st-[0-9A-Z]{2,}-[0-9]{4}-[0-9]{2}-[0-9]{2}|m-sl-[0-9A-Z]{2,}|t-tr-[0-9A-Z]{2,})$"
+                    },
+                    "lessonDate": {
+                        "description": "日付",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "teacherName": {
+                        "description": "講師の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "notebookBody": {
+                        "description": "連絡帳の本文",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    },
+                    "replyBody": {
+                        "description": "返事の本文",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    }
+                }
+            }
+        }
+    }
+}

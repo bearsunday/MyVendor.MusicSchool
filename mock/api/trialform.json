@@ -1,0 +1,10 @@
+{
+  "_links": {
+    "self": {
+      "href": "/trial"
+    },
+    "doApplyTrial": {
+      "href": "/trial-request"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+    "month": "2026-12",
+    "page": 1,
+    "lastPage": 2,
+    "students": [
+        {
+            "studentId": "st-01",
+            "studentName": "山田 さくら",
+            "guardianName": "山田 花子",
+            "guardianPhone": "090-1111-2222"
+        },
+        {
+            "studentId": "st-02",
+            "studentName": "山田 はると",
+            "guardianName": "山田 花子",
+            "guardianPhone": "090-1111-2222"
+        },
+        {
+            "studentId": "st-07",
+            "studentName": "佐々木 ゆい",
+            "guardianName": "佐々木 大輔",
+            "guardianPhone": "090-2000-1007"
+        },
+        {
+            "studentId": "st-08",
+            "studentName": "村上 つばさ",
+            "guardianName": "村上 智子",
+            "guardianPhone": "090-2296-1424"
+        },
+        {
+            "studentId": "st-09",
+            "studentName": "小林 りく",
+            "guardianName": "小林 誠",
+            "guardianPhone": "090-2333-1477"
+        },
+        {
+            "studentId": "st-10",
+            "studentName": "山本 しょうた",
+            "guardianName": "山本 裕子",
+            "guardianPhone": "090-2370-1530"
+        },
+        {
+            "studentId": "st-11",
+            "studentName": "森 はると",
+            "guardianName": "森 亮",
+            "guardianPhone": "090-2407-1583"
+        },
+        {
+            "studentId": "st-12",
+            "studentName": "後藤 めい",
+            "guardianName": "後藤 典子",
+            "guardianPhone": "090-2444-1636"
+        },
+        {
+            "studentId": "st-13",
+            "studentName": "田中 はるか",
+            "guardianName": "田中 学",
+            "guardianPhone": "090-2481-1689"
+        },
+        {
+            "studentId": "st-14",
+            "studentName": "加藤 ひな",
+            "guardianName": "加藤 陽子",
+            "guardianPhone": "090-2518-1742"
+        },
+        {
+            "studentId": "st-15",
+            "studentName": "清水 みく",
+            "guardianName": "清水 恵",
+            "guardianPhone": "090-2555-1795"
+        },
+        {
+            "studentId": "st-16",
+            "studentName": "前田 あみ",
+            "guardianName": "前田 健",
+            "guardianPhone": "090-2592-1848"
+        },
+        {
+            "studentId": "st-17",
+            "studentName": "坂本 みお",
+            "guardianName": "坂本 美咲",
+            "guardianPhone": "090-2629-1901"
+        },
+        {
+            "studentId": "st-18",
+            "studentName": "渡辺 かいと",
+            "guardianName": "渡辺 直樹",
+            "guardianPhone": "090-2666-1954"
+        },
+        {
+            "studentId": "st-19",
+            "studentName": "木村 なつき",
+            "guardianName": "木村 由美",
+            "guardianPhone": "090-2703-2007"
+        },
+        {
+            "studentId": "st-20",
+            "studentName": "阿部 ことは",
+            "guardianName": "阿部 大輔",
+            "guardianPhone": "090-2740-2060"
+        },
+        {
+            "studentId": "st-21",
+            "studentName": "近藤 あかり",
+            "guardianName": "近藤 真理",
+            "guardianPhone": "090-2777-2113"
+        },
+        {
+            "studentId": "st-22",
+            "studentName": "佐々木 こうき",
+            "guardianName": "佐々木 浩",
+            "guardianPhone": "090-2814-2166"
+        },
+        {
+            "studentId": "st-23",
+            "studentName": "松本 れん",
+            "guardianName": "松本 智子",
+            "guardianPhone": "090-2851-2219"
+        },
+        {
+            "studentId": "st-24",
+            "studentName": "池田 りお",
+            "guardianName": "池田 誠",
+            "guardianPhone": "090-2888-2272"
+        }
+    ]
+}

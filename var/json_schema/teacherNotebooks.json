@@ -1,0 +1,64 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "TeacherNotebooks",
+    "type": "object",
+    "required": [
+        "page",
+        "lastPage",
+        "notebooks"
+    ],
+    "properties": {
+        "page": {
+            "description": "ページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "lastPage": {
+            "description": "最後のページ番号",
+            "type": "integer",
+            "minimum": 1
+        },
+        "notebooks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "lessonId",
+                    "studentName",
+                    "lessonDate",
+                    "notebookBody"
+                ],
+                "properties": {
+                    "lessonId": {
+                        "description": "レッスンの番号",
+                        "type": "string",
+                        "pattern": "^(s-st-[0-9A-Z]{2,}-[0-9]{4}-[0-9]{2}-[0-9]{2}|m-sl-[0-9A-Z]{2,}|t-tr-[0-9A-Z]{2,})$"
+                    },
+                    "studentName": {
+                        "description": "生徒の名前",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "lessonDate": {
+                        "description": "日付",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "notebookBody": {
+                        "description": "連絡帳の本文",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    },
+                    "replyBody": {
+                        "description": "返事の本文",
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500
+                    }
+                }
+            }
+        }
+    }
+}

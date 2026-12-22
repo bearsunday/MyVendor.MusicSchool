@@ -1,0 +1,25 @@
+link_request get 'app://self/trial-requests#link=self:doAssignTrial'
+├── uri: app://self/trial-requests
+├── method: GET
+├── links[0]: self:doAssignTrial
+├── resource_request get 'app://self/trial-requests'
+│   ├── uri: app://self/trial-requests
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/trial-assignment?trialRequestId=tr-03&teacherId=tc-99&lessonDate=2026-12-24&startTime=10%3A00'
+│   ├── uri: app://self/trial-assignment
+│   ├── method: PUT
+│   ├── params.trialRequestId: tr-03
+│   ├── params.teacherId: tc-99
+│   ├── params.lessonDate: 2026-12-24
+│   ├── params.startTime: 10:00
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 404
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 404
+    └── durationMs: [volatile]

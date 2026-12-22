@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生徒（空） - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="studentlist.html" class="goStudentList" title="生徒の一覧を見る">生徒の一覧を見る</a>
+      <a href="trialrequests.html" class="goTrialRequests" title="体験の申込を見る">体験の申込を見る</a>
+      <a href="unpaid.html" class="goUnpaid" title="未払いの生徒を見る">未払いの生徒を見る</a>
+      <a href="officerecitals.html" class="goOfficeRecitals" title="発表会の一覧を見る">発表会の一覧を見る</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="StudentList">
+<h1>生徒</h1>
+<form method="get" action="studentlist.html" class="doRegisterStudent">
+<label>生徒の名前 <input type="text" name="studentName" value="" class="studentName" required></label>
+<label>保護者の名前 <input type="text" name="guardianName" value="" class="guardianName" required></label>
+<label>保護者の電話番号 <input type="tel" name="guardianPhone" value="" class="guardianPhone" required></label>
+<label>パスワード <input type="password" name="password" value="" class="password"></label>
+<button type="submit" title="生徒を登録する">生徒を登録する</button></form>
+<p class="message">生徒はまだ登録されていません。</p>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

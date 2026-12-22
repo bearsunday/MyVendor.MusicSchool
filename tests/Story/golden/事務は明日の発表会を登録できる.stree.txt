@@ -1,0 +1,31 @@
+link_request get 'app://self/recitals#link=self:doOpenRecital'
+├── uri: app://self/recitals
+├── method: GET
+├── links[0]: self:doOpenRecital
+├── resource_request get 'app://self/recitals'
+│   ├── uri: app://self/recitals
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'app://self/recitals?recitalName=%E5%86%AC%E3%81%AE%E7%99%BA%E8%A1%A8%E4%BC%9A&recitalAt=2026-12-23T10%3A00&capacity=10'
+│   ├── uri: app://self/recitals
+│   ├── method: POST
+│   ├── params.recitalName: 冬の発表会
+│   ├── params.recitalAt: 2026-12-23T10:00
+│   ├── params.capacity: 10
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 201
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/recitals'
+│   ├── uri: app://self/recitals
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

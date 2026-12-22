@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doRegisterStudent",
+  "description": "生徒の登録。password は保護者の電話番号が初めてのときだけ（8 文字以上）。空欄は書かなかったことにする",
+  "type": "object",
+  "required": [
+    "studentName",
+    "guardianName",
+    "guardianPhone"
+  ],
+  "properties": {
+    "studentName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "\\S"
+    },
+    "guardianName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "\\S"
+    },
+    "guardianPhone": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20,
+      "pattern": "^[0-9-]+$"
+    },
+    "password": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "enum": [
+            ""
+          ]
+        },
+        {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64
+        }
+      ]
+    }
+  }
+}

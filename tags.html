@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>音楽教室のタグ語彙</title></head>
+<body>
+  <h1>音楽教室のタグ語彙</h1>
+  <p><a href="alps.json"><code>alps.json</code></a> の <code>tag</code> で使うタグの定義。形式は asd の <a href="https://github.com/alps-asd/app-state-diagram/blob/v2.4.0/docs/tag-vocabulary.md">ALPS Tag Vocabulary</a> で、各タグは <code>&lt;dt&gt;</code> の <code>id</code> である。</p>
+  <section data-facet="actor">
+    <h2>使う人 (<code>actor-*</code>)</h2>
+    <dl>
+      <dt id="actor-guardian">保護者</dt><dd>自分の子どもの予定・連絡帳・月謝の記録を見て、休み・振替・発表会の申込をする。</dd>
+      <dt id="actor-teacher">講師</dt><dd>自分のレッスン表を見て、空き枠・休み・出欠・連絡帳を扱う。</dd>
+      <dt id="actor-office">事務</dt><dd>生徒、担当、退会、月謝、体験の割り当て、発表会を扱う。</dd>
+      <dt id="actor-visitor">体験の申込者</dt><dd>ログインなしで体験レッスンを申し込む。</dd>
+    </dl>
+  </section>
+
+  <section data-facet="flow">
+    <h2>ストーリー (<code>flow-*</code>)</h2>
+    <p>使う人が 1 つの目的に着くまでにたどる遷移のまとまり。途中の失敗も含む。目的に向かう道にない遷移は、状態を変えても入れない。</p>
+    <dl>
+      <dt id="flow-guardian-see-schedule" data-actor="guardian" data-spans="feature-schedule">子どもの予定を一覧で見る</dt>
+      <dd>保護者が、子どものレッスンの予定を日付順の一覧で開く。
+        <p data-role="goal">送り迎えの予定が立てられる。</p>
+        <p data-role="evidence">今日から 8 週間先までの毎週のレッスンと振替が日付順に出て、休みの連絡をしたレッスンと講師の都合の休みにはその旨が付いている。</p>
+      </dd>
+      <dt id="flow-guardian-report-absence" data-actor="guardian" data-spans="feature-absence">レッスンを休むことを連絡する</dt>
+      <dd>保護者が、まだ始まっていないレッスンを選んで休みを連絡する。同じレッスンを 2 回連絡しても結果は同じ。
+        <p data-role="goal">電話をかけずに休みが教室に伝わる。</p>
+        <p data-role="evidence">連絡したレッスンが一覧で休みになり、日付から 14 日以内の振替が選べるようになる。始まった後のレッスンと振替のレッスンは断られる。</p>
+      </dd>
+      <dt id="flow-guardian-book-makeup" data-actor="guardian" data-spans="feature-makeup">振替を空き枠から予約する</dt>
+      <dd>保護者が、休んだレッスンの空き枠の一覧から枠を選んで予約する。
+        <p data-role="goal">休んだレッスンの代わりの時間が決まる。</p>
+        <p data-role="evidence">予約した枠が予定の一覧に振替として出る。先に埋まった枠は「その枠はもう埋まりました」と断られ、連絡なしで休んだレッスンは対象にならない。</p>
+      </dd>
+      <dt id="flow-guardian-cancel-makeup" data-actor="guardian" data-spans="feature-makeup">入れた振替を取り消す</dt>
+      <dd>保護者が、まだ始まっていない振替を取り消す。取り消した枠は空き枠に戻る。
+        <p data-role="goal">都合が変わった振替が外れ、枠が空く。</p>
+        <p data-role="evidence">取り消した振替が予定の一覧から消え、14 日以内なら別の枠を選び直せる。同じ振替の 2 回目の取り消しは結果が変わらない。</p>
+      </dd>
+      <dt id="flow-guardian-read-notebook" data-actor="guardian" data-spans="feature-notebook">講師の連絡帳を読む</dt>
+      <dd>保護者が、子どものレッスンごとの連絡帳を新しい順に読む。
+        <p data-role="goal">家での練習で何をすればよいか分かる。</p>
+        <p data-role="evidence">講師が書いた連絡帳が、日付の新しい順に 1 ページ 20 件まで出る。まだ書かれていないレッスンは出ない。</p>
+      </dd>
+      <dt id="flow-guardian-reply-notebook" data-actor="guardian" data-spans="feature-notebook">連絡帳に返事を書く</dt>
+      <dd>保護者が、連絡帳に返事を書く。書き直せる。
+        <p data-role="goal">家での様子が講師に伝わる。</p>
+        <p data-role="evidence">連絡帳に自分の返事が付く。書き直すと前の文は残らず、空や 500 文字を超える返事は断られる。</p>
+      </dd>
+      <dt id="flow-guardian-apply-recital" data-actor="guardian" data-spans="feature-recital">発表会への参加を申し込む</dt>
+      <dd>保護者が、受付中の発表会に子どもを申し込む。同じ子の 2 回目の申込は結果が変わらない。
+        <p data-role="goal">申込用紙なしで参加の申込が済む。</p>
+        <p data-role="evidence">申し込んだ発表会に子どもが参加者として載る。定員に達した発表会は「定員に達しました」と断られる。</p>
+      </dd>
+      <dt id="flow-guardian-see-tuition" data-actor="guardian" data-spans="feature-tuition">月謝の支払いの記録を見る</dt>
+      <dd>保護者が、子どもの月ごとの月謝の記録を開く。
+        <p data-role="goal">払い忘れがないか分かる。</p>
+        <p data-role="evidence">入会した月から今月まで、月ごとの入金済み（入金日と金額）か未入金が新しい月から出る。</p>
+      </dd>
+      <dt id="flow-visitor-apply-trial" data-actor="visitor" data-spans="feature-trial">体験レッスンを申し込む</dt>
+      <dd>ログインなしで、名前と電話番号を書いて体験レッスンを申し込む。
+        <p data-role="goal">体験の申込が教室に届く。</p>
+        <p data-role="evidence">申込直後に「受け付けました。教室から電話で日時をお知らせします」と出る。同じ名前と電話番号の申込は 1 件のまま。</p>
+      </dd>
+      <dt id="flow-teacher-see-week" data-actor="teacher" data-spans="feature-schedule">週ごとのレッスン表を見る</dt>
+      <dd>講師が、今週から前後の週へ移りながら自分のレッスン表を開く。
+        <p data-role="goal">その日に誰が来るかが分かり、準備できる。</p>
+        <p data-role="evidence">自分のレッスンだけが日付と時刻の順に出て、生徒の名前、休み、振替、空き枠、体験、出欠、連絡帳の有無が分かる。</p>
+      </dd>
+      <dt id="flow-teacher-offer-slot" data-actor="teacher" data-spans="feature-slot">振替を受けられる空き枠を出す</dt>
+      <dd>講師が、日付と開始時刻を決めて空き枠を出す。
+        <p data-role="goal">休んだ生徒が選べる枠ができる。</p>
+        <p data-role="evidence">出した空き枠がレッスン表と保護者の空き枠の一覧に出る。自分のレッスンや体験などと重なる時刻は断られ、同じ日時の 2 回目は結果が変わらない。</p>
+      </dd>
+      <dt id="flow-teacher-withdraw-slot" data-actor="teacher" data-spans="feature-slot">出した空き枠を引っ込める</dt>
+      <dd>講師が、まだ誰も予約していない空き枠を引っ込める。
+        <p data-role="goal">自分の予定が入った時間が空き枠から外れる。</p>
+        <p data-role="evidence">引っ込めた枠が空き枠の一覧から消える。予約が入った枠は断られ、2 回目の引っ込めは結果が変わらない。</p>
+      </dd>
+      <dt id="flow-teacher-record-attendance" data-actor="teacher" data-spans="feature-attendance">レッスンのあとに出欠を書く</dt>
+      <dd>講師が、始まった後の自分のレッスンに出席か欠席を書く。後から直せる。
+        <p data-role="goal">誰が来て誰が休んだかが残る。</p>
+        <p data-role="evidence">レッスン表に出欠が出る。休みの連絡や講師の都合の休みはあらかじめ欠席になっている。</p>
+      </dd>
+      <dt id="flow-teacher-write-notebook" data-actor="teacher" data-spans="feature-notebook">レッスンのあとに連絡帳を書く</dt>
+      <dd>講師が、出席になった自分のレッスンに連絡帳を書く。書き直せる。
+        <p data-role="goal">レッスンの内容が保護者に伝わる。</p>
+        <p data-role="evidence">書いた連絡帳が保護者の連絡帳の一覧にすぐ出る。空や 500 文字を超える本文は断られる。</p>
+      </dd>
+      <dt id="flow-teacher-read-replies" data-actor="teacher" data-spans="feature-notebook">連絡帳につけられた返事を読む</dt>
+      <dd>講師が、自分が書いた連絡帳と、それに付いた保護者の返事を並べて読む。
+        <p data-role="goal">家での様子が分かり、次のレッスンに生かせる。</p>
+        <p data-role="evidence">自分の連絡帳だけが新しい順に出て、返事のないものは「返事なし」と出る。</p>
+      </dd>
+      <dt id="flow-teacher-register-leave" data-actor="teacher" data-spans="feature-leave">自分が休む日を登録する</dt>
+      <dd>講師が、休む日を登録する。同じ日の 2 回目は結果が変わらない。
+        <p data-role="goal">その日の生徒に振替が案内される。</p>
+        <p data-role="evidence">その日の毎週のレッスンと予約済みの振替が講師の都合の休みになり、予約のない空き枠は消える。</p>
+      </dd>
+      <dt id="flow-office-register-student" data-actor="office" data-spans="feature-student">生徒を登録する</dt>
+      <dd>事務が、生徒の名前、保護者の名前、保護者の電話番号を書いて生徒を登録する。
+        <p data-role="goal">入会した生徒が名簿に載る。</p>
+        <p data-role="evidence">登録した生徒が生徒の一覧に出る。同じ生徒の名前と保護者の名前の組は断られる。</p>
+      </dd>
+      <dt id="flow-office-assign-lesson" data-actor="office" data-spans="feature-student">担当の講師と曜日・時間を決める</dt>
+      <dd>事務が、生徒に講師、曜日、開始時刻を決める。
+        <p data-role="goal">生徒の毎週のレッスンが始まる。</p>
+        <p data-role="evidence">決めた翌日以降の該当曜日から、毎週のレッスンが保護者と講師の画面に出る。同じ講師の同じ曜日・時間は「その時間はもう埋まっています」と断られる。</p>
+      </dd>
+      <dt id="flow-office-assign-trial" data-actor="office" data-spans="feature-trial">体験の申込に講師と時間を割り当てる</dt>
+      <dd>事務が、体験の申込を見て、講師と日時を割り当てる。
+        <p data-role="goal">申込者に日時を電話で伝えられる。</p>
+        <p data-role="evidence">申込が割り当て済みになり、講師のレッスン表に体験が出る。重なる時刻は断られる。</p>
+      </dd>
+      <dt id="flow-office-stop-lessons" data-actor="office" data-spans="feature-student">退会した生徒の毎週のレッスンを止める</dt>
+      <dd>事務が、退会した生徒の毎週のレッスンを止める。2 回目は結果が変わらない。
+        <p data-role="goal">空いた時間に新しい生徒を入れられる。</p>
+        <p data-role="evidence">止めた日より後のレッスンがなくなり、振替の枠は空き枠に戻る。過去の記録は残る。</p>
+      </dd>
+      <dt id="flow-office-record-payment" data-actor="office" data-spans="feature-tuition">月謝の入金を記録する</dt>
+      <dd>事務が、生徒、対象の月、金額、入金日を書いて入金を記録する。
+        <p data-role="goal">誰が払ったかが記録に残る。</p>
+        <p data-role="evidence">その月の入金済みが保護者の月謝の記録と未払いの一覧に反映される。同じ月の違う内容の記録は断られる。</p>
+      </dd>
+      <dt id="flow-office-see-unpaid" data-actor="office" data-spans="feature-tuition">月ごとの未払いの生徒の一覧を見る</dt>
+      <dd>事務が、月を選んで未払いの生徒の一覧を開く。
+        <p data-role="goal">保護者に連絡する相手が分かる。</p>
+        <p data-role="evidence">その月に通っていて入金の記録がない生徒が、名前、保護者の名前、電話番号付きで登録した順に出る。</p>
+      </dd>
+      <dt id="flow-office-open-recital" data-actor="office" data-spans="feature-recital">発表会の日時と定員を決めて受け付ける</dt>
+      <dd>事務が、発表会の名前、日付と開始時刻、定員を決めて登録する。
+        <p data-role="goal">申込を受け付けられる発表会ができる。</p>
+        <p data-role="evidence">登録した発表会がすぐ保護者の発表会の一覧に出て申込を受け付け、申込の一覧が事務に見える。</p>
+      </dd>
+      <dt id="flow-office-order-recital" data-actor="office" data-spans="feature-recital">発表会の出演順を決めて見せる</dt>
+      <dd>事務が、発表会に申し込んだ生徒全員の出演順を、1 つのフォームでまとめて決める。あとから変えられる。
+        <p data-role="goal">当日の流れが保護者に伝わる。</p>
+        <p data-role="evidence">保存した順が保護者の発表会の画面に出て、順番の決まっていない生徒は「未定」と出る。</p>
+      </dd>
+    </dl>
+  </section>
+
+  <section data-facet="feature">
+    <h2>機能領域 (<code>feature-*</code>)</h2>
+    <p>図を絞るための機能のまとまり。状態を変える遷移は、ちょうど 1 つの機能領域に属する。</p>
+    <dl>
+      <dt id="feature-schedule">予定とレッスン表</dt><dd>保護者の予定の一覧と、講師の週ごとのレッスン表。</dd>
+      <dt id="feature-absence">休みの連絡</dt><dd>保護者の休みの連絡。</dd>
+      <dt id="feature-makeup">振替</dt><dd>振替の予約と取り消し。</dd>
+      <dt id="feature-slot">空き枠</dt><dd>講師の空き枠を出すことと引っ込めること。</dd>
+      <dt id="feature-leave">講師の休み</dt><dd>講師が休む日の登録。</dd>
+      <dt id="feature-attendance">出欠</dt><dd>講師の出欠の記録。</dd>
+      <dt id="feature-notebook">連絡帳</dt><dd>連絡帳と返事を書くこと、読むこと。</dd>
+      <dt id="feature-recital">発表会</dt><dd>発表会の登録、申込、出演順。</dd>
+      <dt id="feature-tuition">月謝</dt><dd>月謝の入金の記録、保護者の記録の閲覧、未払いの一覧。</dd>
+      <dt id="feature-trial">体験レッスン</dt><dd>体験の申込と、割り当て。</dd>
+      <dt id="feature-student">生徒と担当</dt><dd>生徒の登録、担当と曜日・時間、退会。</dd>
+      <dt id="feature-login">ログイン</dt><dd>ID とパスワードでのログインとログアウト。</dd>
+    </dl>
+  </section>
+</body>
+</html>

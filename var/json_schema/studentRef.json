@@ -1,0 +1,10 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "StudentRef",
+    "description": "The student a write made or changed. Read it with goStudentList.",
+    "type": "object",
+    "required": ["studentId"],
+    "properties": {
+        "studentId": {"type": "string", "minLength": 1}
+    }
+}

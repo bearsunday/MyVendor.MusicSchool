@@ -1,0 +1,208 @@
+{
+  "week": "2026-12-21",
+  "lessons": [
+    {
+      "lessonId": "s-st-19-2026-12-21",
+      "lessonDate": "2026-12-21",
+      "startTime": "16:30",
+      "endTime": "17:00",
+      "studentName": "木村 なつき",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled",
+      "attendance": "present",
+      "notebookWritten": false
+    },
+    {
+      "lessonId": "s-st-10-2026-12-21",
+      "lessonDate": "2026-12-21",
+      "startTime": "19:00",
+      "endTime": "19:30",
+      "studentName": "山本 しょうた",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled",
+      "attendance": "present",
+      "notebookWritten": false
+    },
+    {
+      "lessonId": "s-st-24-2026-12-22",
+      "lessonDate": "2026-12-22",
+      "startTime": "15:00",
+      "endTime": "15:30",
+      "studentName": "池田 りお",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled",
+      "attendance": "present",
+      "notebookWritten": false
+    },
+    {
+      "lessonId": "s-st-03-2026-12-22",
+      "lessonDate": "2026-12-22",
+      "startTime": "16:00",
+      "endTime": "16:30",
+      "studentName": "田中 こうき",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled",
+      "attendance": "present",
+      "notebookWritten": true
+    },
+    {
+      "lessonId": "s-st-16-2026-12-22",
+      "lessonDate": "2026-12-22",
+      "startTime": "17:00",
+      "endTime": "17:30",
+      "studentName": "前田 あみ",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled",
+      "attendance": "present",
+      "notebookWritten": false
+    },
+    {
+      "lessonId": "s-st-26-2026-12-22",
+      "lessonDate": "2026-12-22",
+      "startTime": "19:30",
+      "endTime": "20:00",
+      "studentName": "伊藤 たいが",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled",
+      "attendance": "present",
+      "notebookWritten": false
+    },
+    {
+      "lessonId": "s-st-06-2026-12-23",
+      "lessonDate": "2026-12-23",
+      "startTime": "17:00",
+      "endTime": "17:30",
+      "studentName": "渡辺 そうた",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled"
+    },
+    {
+      "lessonId": "s-st-01-2026-12-24",
+      "lessonDate": "2026-12-24",
+      "startTime": "15:00",
+      "endTime": "15:30",
+      "studentName": "山田 さくら",
+      "lessonKind": "regular",
+      "lessonStatus": "absentReported"
+    },
+    {
+      "lessonId": "s-st-18-2026-12-25",
+      "lessonDate": "2026-12-25",
+      "startTime": "15:00",
+      "endTime": "15:30",
+      "studentName": "渡辺 かいと",
+      "lessonKind": "regular",
+      "lessonStatus": "teacherLeave"
+    },
+    {
+      "lessonId": "s-st-20-2026-12-25",
+      "lessonDate": "2026-12-25",
+      "startTime": "17:30",
+      "endTime": "18:00",
+      "studentName": "阿部 ことは",
+      "lessonKind": "regular",
+      "lessonStatus": "teacherLeave"
+    },
+    {
+      "lessonId": "s-st-25-2026-12-25",
+      "lessonDate": "2026-12-25",
+      "startTime": "18:00",
+      "endTime": "18:30",
+      "studentName": "岡田 そうた",
+      "lessonKind": "regular",
+      "lessonStatus": "teacherLeave"
+    },
+    {
+      "lessonId": "t-tr-01",
+      "lessonDate": "2026-12-26",
+      "startTime": "10:00",
+      "endTime": "10:30",
+      "applicantName": "高橋 みお",
+      "lessonKind": "trial",
+      "lessonStatus": "scheduled"
+    },
+    {
+      "lessonId": "m-sl-0106",
+      "lessonDate": "2026-12-26",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "studentName": "佐々木 ゆい",
+      "lessonKind": "makeup",
+      "lessonStatus": "scheduled"
+    },
+    {
+      "lessonId": "s-st-14-2026-12-26",
+      "lessonDate": "2026-12-26",
+      "startTime": "15:30",
+      "endTime": "16:00",
+      "studentName": "加藤 ひな",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled"
+    },
+    {
+      "lessonId": "s-st-12-2026-12-26",
+      "lessonDate": "2026-12-26",
+      "startTime": "18:30",
+      "endTime": "19:00",
+      "studentName": "後藤 めい",
+      "lessonKind": "regular",
+      "lessonStatus": "scheduled"
+    }
+  ],
+  "slots": [
+    {
+      "slotId": "sl-0105",
+      "lessonDate": "2026-12-26",
+      "startTime": "11:00",
+      "endTime": "11:30",
+      "booked": false
+    },
+    {
+      "slotId": "sl-0106",
+      "lessonDate": "2026-12-26",
+      "startTime": "11:30",
+      "endTime": "12:00",
+      "booked": true,
+      "studentName": "佐々木 ゆい"
+    }
+  ],
+  "leaves": [
+    {
+      "leaveDate": "2026-12-25"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "/teacher-week"
+    },
+    "goTeacherWeek": {
+      "href": "/teacher-week{?week}",
+      "templated": true
+    },
+    "goLessonNote": {
+      "href": "/lesson-note{?lessonId}",
+      "templated": true
+    },
+    "doRecordAttendance": {
+      "href": "/attendance{?lessonId}",
+      "templated": true
+    },
+    "doOfferSlot": {
+      "href": "/slot"
+    },
+    "doWithdrawSlot": {
+      "href": "/slot{?slotId}",
+      "templated": true
+    },
+    "doRegisterLeave": {
+      "href": "/teacher-leave"
+    },
+    "goTeacherNotebooks": {
+      "href": "/teacher-notebooks{?page}",
+      "templated": true
+    },
+    "doLogout": {
+      "href": "/logout"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "students": [
+    {
+      "studentId": "st-01",
+      "studentName": "山田 さくら"
+    },
+    {
+      "studentId": "st-02",
+      "studentName": "山田 はると"
+    }
+  ],
+  "studentId": "st-01",
+  "studentName": "山田 さくら",
+  "recitals": [
+    {
+      "recitalId": "rc-01",
+      "recitalName": "春の発表会",
+      "recitalAt": "2027-03-21T13:00",
+      "capacity": 20,
+      "entryCount": 12,
+      "entries": [
+        {
+          "studentId": "st-01",
+          "studentName": "山田 さくら",
+          "applied": true,
+          "performanceOrder": 5
+        }
+      ]
+    },
+    {
+      "recitalId": "rc-02",
+      "recitalName": "夏の発表会",
+      "recitalAt": "2027-07-18T13:00",
+      "capacity": 20,
+      "entryCount": 0,
+      "entries": [
+        {
+          "studentId": "st-01",
+          "studentName": "山田 さくら",
+          "applied": false
+        }
+      ]
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "/guardian-recitals"
+    },
+    "doApplyRecital": {
+      "href": "/recital-entry"
+    },
+    "goGuardianRecitals": {
+      "href": "/guardian-recitals{?studentId}",
+      "templated": true
+    },
+    "goGuardianSchedule": {
+      "href": "/guardian-schedule{?studentId}",
+      "templated": true
+    }
+  }
+}

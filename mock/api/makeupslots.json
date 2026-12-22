@@ -1,0 +1,39 @@
+{
+  "lessonId": "s-st-01-2026-12-24",
+  "studentId": "st-01",
+  "slots": [
+    {
+      "slotId": "sl-0105",
+      "lessonDate": "2026-12-26",
+      "startTime": "11:00",
+      "endTime": "11:30",
+      "teacherName": "佐藤 先生"
+    },
+    {
+      "slotId": "sl-0108",
+      "lessonDate": "2027-01-05",
+      "startTime": "16:30",
+      "endTime": "17:00",
+      "teacherName": "鈴木 先生"
+    },
+    {
+      "slotId": "sl-0109",
+      "lessonDate": "2027-01-05",
+      "startTime": "16:30",
+      "endTime": "17:00",
+      "teacherName": "佐藤 先生"
+    }
+  ],
+  "_links": {
+    "self": {
+      "href": "/makeup-slots"
+    },
+    "doBookMakeup": {
+      "href": "/makeup-bookings"
+    },
+    "goGuardianSchedule": {
+      "href": "/guardian-schedule{?studentId}",
+      "templated": true
+    }
+  }
+}

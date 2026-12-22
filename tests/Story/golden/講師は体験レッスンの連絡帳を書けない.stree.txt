@@ -1,0 +1,24 @@
+link_request get 'app://self/lesson-note#link=self:doWriteNotebook'
+├── uri: app://self/lesson-note
+├── method: GET
+├── links[0]: self:doWriteNotebook
+├── resource_request get 'app://self/lesson-note?lessonId=s-st-16-2026-12-22'
+│   ├── uri: app://self/lesson-note
+│   ├── method: GET
+│   ├── params.lessonId: s-st-16-2026-12-22
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request put 'app://self/notebook?lessonId=t-tr-01&notebookBody=%E4%BD%93%E9%A8%93%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82'
+│   ├── uri: app://self/notebook
+│   ├── method: PUT
+│   ├── params.lessonId: t-tr-01
+│   ├── params.notebookBody: 体験ありがとうございました。
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 409
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 409
+    └── durationMs: [volatile]

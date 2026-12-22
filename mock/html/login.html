@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ログイン - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+  </header>
+  <main>
+    <section class="Login">
+<h1>ログイン</h1>
+
+<fieldset><legend>保護者</legend><form method="get" action="guardianschedule.html" class="doLoginGuardian">
+<label>ログインID <input type="text" name="loginId" value="" class="loginId" required></label>
+<label>パスワード <input type="password" name="password" value="" class="password" required></label>
+<button type="submit" title="保護者としてログインする">保護者としてログインする</button></form></fieldset><fieldset><legend>講師</legend><form method="get" action="teacherweek.html" class="doLoginTeacher">
+<label>ログインID <input type="text" name="loginId" value="" class="loginId" required></label>
+<label>パスワード <input type="password" name="password" value="" class="password" required></label>
+<button type="submit" title="講師としてログインする">講師としてログインする</button></form></fieldset><fieldset><legend>事務</legend><form method="get" action="studentlist.html" class="doLoginOffice">
+<label>ログインID <input type="text" name="loginId" value="" class="loginId" required></label>
+<label>パスワード <input type="password" name="password" value="" class="password" required></label>
+<button type="submit" title="事務としてログインする">事務としてログインする</button></form></fieldset>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>

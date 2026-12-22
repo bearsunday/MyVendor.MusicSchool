@@ -1,0 +1,23 @@
+link_request get 'app://self/unpaid#link=self:goUnpaid'
+├── uri: app://self/unpaid
+├── method: GET
+├── links[0]: self:goUnpaid
+├── resource_request get 'app://self/unpaid'
+│   ├── uri: app://self/unpaid
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/unpaid?month=2020-01&page=1'
+│   ├── uri: app://self/unpaid
+│   ├── method: GET
+│   ├── params.month: 2020-01
+│   ├── params.page: 1
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

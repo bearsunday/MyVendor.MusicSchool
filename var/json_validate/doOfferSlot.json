@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doOfferSlot",
+  "description": "空き枠を出す。30 分刻み、10:00 から 19:30 まで",
+  "type": "object",
+  "required": [
+    "lessonDate",
+    "startTime"
+  ],
+  "properties": {
+    "lessonDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "startTime": {
+      "type": "string",
+      "pattern": "^1[0-9]:(00|30)$"
+    }
+  }
+}

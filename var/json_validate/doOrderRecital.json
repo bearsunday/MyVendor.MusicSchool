@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "doOrderRecital",
+  "description": "全員分の出演順をまとめて決める。空は未定",
+  "type": "object",
+  "required": [
+    "recitalId",
+    "performanceOrder"
+  ],
+  "properties": {
+    "recitalId": {
+      "type": "string",
+      "pattern": "^rc-[0-9A-Z]{2,}$"
+    },
+    "performanceOrder": {
+      "type": "object",
+      "additionalProperties": false,
+      "patternProperties": {
+        "^st-[0-9A-Z]{2,}$": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "minimum": 1,
+          "pattern": "^([1-9][0-9]*)?$"
+        }
+      }
+    }
+  }
+}

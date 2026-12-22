@@ -1,0 +1,10 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "RecitalRef",
+    "description": "The recital a write opened. Read it with goOfficeRecitals.",
+    "type": "object",
+    "required": ["recitalId"],
+    "properties": {
+        "recitalId": {"type": "string", "minLength": 1}
+    }
+}

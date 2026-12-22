@@ -1,0 +1,23 @@
+link_request get 'app://self/login#link=self:doLoginGuardian'
+├── uri: app://self/login
+├── method: GET
+├── links[0]: self:doLoginGuardian
+├── resource_request get 'app://self/login'
+│   ├── uri: app://self/login
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'app://self/login-guardian?loginId=090-1111-2222&password=%5BFILTERED%5D' [not replayable]
+│   ├── uri: app://self/login-guardian
+│   ├── method: POST
+│   ├── params.loginId: 090-1111-2222
+│   ├── params.password: [FILTERED]
+│   ├── replayable: false
+│   └── close resource_response
+│       ├── code: 401
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 401
+    └── durationMs: [volatile]

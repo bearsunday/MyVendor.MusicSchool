@@ -1,0 +1,30 @@
+link_request get 'app://self/teacher-week#link=self:doWithdrawSlot'
+├── uri: app://self/teacher-week
+├── method: GET
+├── links[0]: self:doWithdrawSlot
+├── resource_request get 'app://self/teacher-week'
+│   ├── uri: app://self/teacher-week
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request delete 'app://self/slot?slotId=sl-0105'
+│   ├── uri: app://self/slot
+│   ├── method: DELETE
+│   ├── params.slotId: sl-0105
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 303
+│       └── durationMs: [volatile]
+├── resource_request get 'app://self/teacher-week?week=2026-12-21'
+│   ├── uri: app://self/teacher-week
+│   ├── method: GET
+│   ├── params.week: 2026-12-21
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 200
+    └── durationMs: [volatile]

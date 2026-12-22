@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>体験の申込 - 音楽教室</title>
+  <link rel="profile" href="../../alps.json">
+  <link rel="stylesheet" href="../css/level2.css">
+</head>
+<body>
+  <header>
+    <span>音楽教室</span>
+    <nav>
+      <a href="studentlist.html" class="goStudentList" title="生徒の一覧を見る">生徒の一覧を見る</a>
+      <a href="trialrequests.html" class="goTrialRequests" title="体験の申込を見る">体験の申込を見る</a>
+      <a href="unpaid.html" class="goUnpaid" title="未払いの生徒を見る">未払いの生徒を見る</a>
+      <a href="officerecitals.html" class="goOfficeRecitals" title="発表会の一覧を見る">発表会の一覧を見る</a>
+      <form method="get" action="login.html" class="doLogout">
+
+<button type="submit" title="ログアウトする">ログアウトする</button></form>
+    </nav>
+  </header>
+  <main>
+    <section class="TrialRequests">
+<h1>体験の申込</h1>
+<ul>
+<li>
+<span class="trialRequestId" hidden>tr-01</span>
+<span class="applicantName">高橋 みお</span>
+<span class="applicantPhone">080-4000-5000</span>
+<span class="applicantNote">ピアノ</span>
+<span class="assigned">割り当て済み</span>
+<span class="teacherName">佐藤 先生</span>
+<time class="lessonDate" datetime="2026-12-26">2026-12-26</time>
+<span class="startTime">10:00</span>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-02</span>
+<span class="applicantName">渡辺 そうた</span>
+<span class="applicantPhone">080-4041-5029</span>
+<span class="applicantNote">ギターを習いたい</span>
+<span class="assigned">割り当て済み</span>
+<span class="teacherName">鈴木 先生</span>
+<time class="lessonDate" datetime="2026-12-26">2026-12-26</time>
+<span class="startTime">10:30</span>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-03</span>
+<span class="applicantName">中村 あおい</span>
+<span class="applicantPhone">080-4082-5058</span>
+<span class="applicantNote">ヴァイオリン</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-03" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-04</span>
+<span class="applicantName">加藤 りく</span>
+<span class="applicantPhone">080-4123-5087</span>
+<span class="applicantNote">歌を習いたい</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-04" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-05</span>
+<span class="applicantName">吉田 ことは</span>
+<span class="applicantPhone">080-4164-5116</span>
+<span class="applicantNote">ドラム</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-05" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-06</span>
+<span class="applicantName">山本 ゆうと</span>
+<span class="applicantPhone">080-4205-5145</span>
+<span class="applicantNote">ピアノ。初めてです</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-06" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-07</span>
+<span class="applicantName">松本 めい</span>
+<span class="applicantPhone">080-4246-5174</span>
+<span class="applicantNote">フルート</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-07" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-08</span>
+<span class="applicantName">井上 れん</span>
+<span class="applicantPhone">080-4287-5203</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-08" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-09</span>
+<span class="applicantName">木村 いつき</span>
+<span class="applicantPhone">080-4328-5232</span>
+<span class="applicantNote">ピアノ</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-09" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-10</span>
+<span class="applicantName">林 みく</span>
+<span class="applicantPhone">080-4369-5261</span>
+<span class="applicantNote">ギターを習いたい</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-10" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-11</span>
+<span class="applicantName">清水 たいが</span>
+<span class="applicantPhone">080-4410-5290</span>
+<span class="applicantNote">ヴァイオリン</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-11" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-12</span>
+<span class="applicantName">斎藤 ほのか</span>
+<span class="applicantPhone">080-4451-5319</span>
+<span class="applicantNote">歌を習いたい</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-12" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-13</span>
+<span class="applicantName">森 かいと</span>
+<span class="applicantPhone">080-4492-5348</span>
+<span class="applicantNote">ドラム</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-13" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-14</span>
+<span class="applicantName">池田 ななみ</span>
+<span class="applicantPhone">080-4533-5377</span>
+<span class="applicantNote">ピアノ。初めてです</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-14" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-15</span>
+<span class="applicantName">橋本 しょうた</span>
+<span class="applicantPhone">080-4574-5406</span>
+<span class="applicantNote">フルート</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-15" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-16</span>
+<span class="applicantName">阿部 あかり</span>
+<span class="applicantPhone">080-4615-5435</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-16" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-17</span>
+<span class="applicantName">石川 ゆきな</span>
+<span class="applicantPhone">080-4656-5464</span>
+<span class="applicantNote">ピアノ</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-17" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-18</span>
+<span class="applicantName">前田 はるか</span>
+<span class="applicantPhone">080-4697-5493</span>
+<span class="applicantNote">ギターを習いたい</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-18" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-19</span>
+<span class="applicantName">藤田 りお</span>
+<span class="applicantPhone">080-4738-5522</span>
+<span class="applicantNote">ヴァイオリン</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-19" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+<li>
+<span class="trialRequestId" hidden>tr-20</span>
+<span class="applicantName">後藤 だいき</span>
+<span class="applicantPhone">080-4779-5551</span>
+<span class="applicantNote">歌を習いたい</span>
+<span class="assigned">未割り当て</span>
+<form method="get" action="trialrequests.html" class="doAssignTrial">
+<input type="hidden" name="trialRequestId" value="tr-20" class="trialRequestId">
+<label>講師の番号 <select name="teacherId" class="teacherId"><option value="tc-01" selected>佐藤 先生</option><option value="tc-02">鈴木 先生</option><option value="tc-03">高木 先生</option></select></label>
+<label>日付 <input type="date" name="lessonDate" value="" class="lessonDate" required></label>
+<label>開始時刻 <input type="time" name="startTime" value="" class="startTime" required></label>
+<button type="submit" title="体験に講師と時間を割り当てる">体験に講師と時間を割り当てる</button></form>
+</li>
+</ul>
+<nav><span class="page">1</span> / <span class="lastPage">2</span> <a href="trialrequests.html?page=2" class="goTrialRequests" title="体験の申込を見る">次へ</a></nav>
+<nav><a href="studentlist.html" class="goStudentList" title="生徒の一覧を見る">生徒の一覧を見る</a></nav>
+    </section>
+  </main>
+  <footer>Mock generated from ALPS profile: 音楽教室</footer>
+</body>
+</html>
