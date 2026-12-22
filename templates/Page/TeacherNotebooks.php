@@ -40,6 +40,6 @@
   <?php endif ?>
 </nav>
 <?php endif ?>
-<nav class="page-links"><a href="/teacher-week" class="goTeacherWeek" title="週のレッスン表を見る">週のレッスン表を見る</a></nav>
+<nav class="page-links"><a href="/teacher-week" class="goTeacherWeek" title="週のレッスン表を見る">週のレッスン表</a></nav>
 </section>
 <?php endif ?>

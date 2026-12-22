@@ -13,22 +13,22 @@ use Music\School\Types;
  */
 final readonly class Home
 {
-    private const array LOGIN = ['class' => 'goLogin', 'href' => '/login', 'label' => 'ログインの画面を開く'];
+    private const array LOGIN = ['class' => 'goLogin', 'href' => '/login', 'label' => 'ログイン'];
     private const array GUARDIAN = [
-        ['class' => 'goGuardianSchedule', 'href' => '/guardian-schedule', 'label' => '子どもの予定を見る'],
-        ['class' => 'goNotebookList', 'href' => '/notebooks', 'label' => '連絡帳を読む'],
-        ['class' => 'goGuardianRecitals', 'href' => '/guardian-recitals', 'label' => '発表会を見る'],
-        ['class' => 'goTuitionRecord', 'href' => '/tuition', 'label' => '月謝の記録を見る'],
+        ['class' => 'goGuardianSchedule', 'href' => '/guardian-schedule', 'label' => '子どもの予定'],
+        ['class' => 'goNotebookList', 'href' => '/notebooks', 'label' => '連絡帳'],
+        ['class' => 'goGuardianRecitals', 'href' => '/guardian-recitals', 'label' => '発表会'],
+        ['class' => 'goTuitionRecord', 'href' => '/tuition', 'label' => '月謝の記録'],
     ];
     private const array TEACHER = [
-        ['class' => 'goTeacherWeek', 'href' => '/teacher-week', 'label' => '週のレッスン表を見る'],
-        ['class' => 'goTeacherNotebooks', 'href' => '/teacher-notebooks', 'label' => '連絡帳と返事を読む'],
+        ['class' => 'goTeacherWeek', 'href' => '/teacher-week', 'label' => '週のレッスン表'],
+        ['class' => 'goTeacherNotebooks', 'href' => '/teacher-notebooks', 'label' => '連絡帳と返事'],
     ];
     private const array OFFICE = [
-        ['class' => 'goStudentList', 'href' => '/students', 'label' => '生徒の一覧を見る'],
-        ['class' => 'goTrialRequests', 'href' => '/trial-requests', 'label' => '体験の申込を見る'],
-        ['class' => 'goUnpaid', 'href' => '/unpaid', 'label' => '未払いの生徒を見る'],
-        ['class' => 'goOfficeRecitals', 'href' => '/recitals', 'label' => '発表会の一覧を見る'],
+        ['class' => 'goStudentList', 'href' => '/students', 'label' => '生徒'],
+        ['class' => 'goTrialRequests', 'href' => '/trial-requests', 'label' => '体験の申込'],
+        ['class' => 'goUnpaid', 'href' => '/unpaid', 'label' => '未払いの生徒'],
+        ['class' => 'goOfficeRecitals', 'href' => '/recitals', 'label' => '発表会の管理'],
     ];
 
     public function __construct(

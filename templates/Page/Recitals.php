@@ -37,6 +37,6 @@
   <?php endforeach ?>
 </ul>
 <?php endif ?>
-<nav class="page-links"><a href="/students" class="goStudentList" title="生徒の一覧を見る">生徒の一覧を見る</a></nav>
+<nav class="page-links"><a href="/students" class="goStudentList" title="生徒の一覧を見る">生徒</a></nav>
 </section>
 <?php endif ?>

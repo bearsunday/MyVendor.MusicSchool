@@ -49,6 +49,6 @@
   <?php endif ?>
 </nav>
 <?php endif ?>
-<nav class="page-links"><a href="/guardian-schedule?studentId={{h $studentId }}" class="goGuardianSchedule" title="子どもの予定を見る">子どもの予定を見る</a></nav>
+<nav class="page-links"><a href="/guardian-schedule?studentId={{h $studentId }}" class="goGuardianSchedule" title="子どもの予定を見る">子どもの予定</a></nav>
 </section>
 <?php endif ?>

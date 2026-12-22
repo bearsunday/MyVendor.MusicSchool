@@ -10,5 +10,5 @@
 <?php if (isset($message)): ?>
 <p class="message message-done" role="status">{{h $message }}</p>
 <?php endif ?>
-<nav class="page-links"><a href="/trial-form" class="goTrialForm" title="体験レッスンの申込を開く">体験レッスンの申込を開く</a></nav>
+<nav class="page-links"><a href="/trial-form" class="goTrialForm" title="体験レッスンの申込を開く">体験レッスンの申込</a></nav>
 </section>

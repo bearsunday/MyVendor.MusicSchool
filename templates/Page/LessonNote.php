@@ -24,6 +24,6 @@
 <input type="hidden" name="lessonId" value="{{h $lessonId }}" class="lessonId">
 <label>連絡帳の本文 <textarea name="notebookBody" class="notebookBody" maxlength="500" required rows="8" autocomplete="off">{{h $notebookBody ?? '' }}</textarea><small class="hint">500 文字まで</small></label>
 <button type="submit" title="連絡帳を書く">連絡帳を書く</button></form>
-<nav class="page-links"><a href="/teacher-week" class="goTeacherWeek" title="週のレッスン表を見る">週のレッスン表を見る</a></nav>
+<nav class="page-links"><a href="/teacher-week" class="goTeacherWeek" title="週のレッスン表を見る">週のレッスン表</a></nav>
 </section>
 <?php endif ?>
