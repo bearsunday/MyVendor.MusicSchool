@@ -77,7 +77,7 @@ jobs:
         run: |
           ./vendor/bin/apidoc
           npx --yes @redocly/cli@2 build-docs docs/apidoc/openapi.json -o docs/apidoc/openapi.html
-          cp docs/alps.html docs/tags.html docs/apidoc/
+          cp docs/alps.html docs/alps.json docs/tags.html docs/apidoc/
       - name: Compile the app into app.phar
         run: |
           composer sqlite:wasm
