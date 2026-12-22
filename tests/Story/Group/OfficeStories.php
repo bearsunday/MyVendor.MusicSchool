@@ -193,6 +193,38 @@ final class OfficeStories
                 'description' => '同じ生徒の名前と保護者の組は、2 つ登録できない。',
                 'flow' => 'flow-office-register-student',
             ],
+            '事務は電話番号が違っても同じ名前の組の生徒を登録できない' => [
+                'uri' => 'app://self/students#link=self:doRegisterStudent?' . http_build_query([
+                    'studentName' => '田中 こうき',
+                    'guardianName' => '田中 一郎',
+                    'guardianPhone' => '080-0000-0000',
+                    'password' => 'pass-word-1',
+                ]),
+                'code' => 409,
+                'path' => '/students',
+                'body' => ['message' => 'その生徒はすでに登録されています'],
+                'description' => '保護者の電話番号が違っても、同じ生徒の名前と保護者の名前の組は、2 つ登録できない。',
+                'flow' => 'flow-office-register-student',
+            ],
+            '事務は退会させた生徒を登録し直せる' => [
+                'uri' => 'app://self/students#link=self:doStopLessons?' . http_build_query(['studentId' => 'st-03'])
+                    . ',self:doRegisterStudent?' . http_build_query([
+                        'studentName' => '田中 こうき',
+                        'guardianName' => '田中 一郎',
+                        'guardianPhone' => '080-3333-4444',
+                    ]),
+                'code' => 200,
+                'path' => '/students',
+                'body' => [
+                    'page' => 2,
+                    'students.6.studentId' => 'st-N01',
+                    'students.6.studentName' => '田中 こうき',
+                    'students.6.guardianPhone' => '080-3333-4444',
+                    'students.6.enrolledOn' => '2026-12-22',
+                ],
+                'description' => '担当の講師や曜日・時間を変えたいときは、生徒を退会させて登録し直す。退会した記録は残り、一覧の最後に新しく載る。',
+                'flow' => ['flow-office-stop-lessons', 'flow-office-register-student'],
+            ],
             '事務は初めての電話番号をパスワードなしで登録できない' => [
                 'uri' => 'app://self/students#link=self:doRegisterStudent?' . http_build_query([
                     'studentName' => '青木 はな',

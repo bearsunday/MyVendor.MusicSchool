@@ -14,6 +14,7 @@ use Ray\MediaQuery\Result\PostQueryInterface;
 use Ray\MediaQuery\SqlQueryInterface;
 use Ray\MediaQuery\ToScalarInterface;
 
+use function array_column;
 use function array_filter;
 use function array_map;
 use function array_values;
@@ -159,7 +160,12 @@ final class FakeSqlQuery implements SqlQueryInterface
     /** @return list<Row> */
     private function slots(): array
     {
-        $slots = $this->tables['slot'];
+        $booked = array_column($this->tables['booking'], 'slotId');
+        $slots = array_values(array_filter(
+            $this->tables['slot'],
+            fn (array $slot): bool => in_array($slot['slotId'], $booked, true)
+                || $this->find('teacherLeave', static fn (array $leave): bool => $leave['teacherId'] === $slot['teacherId'] && $leave['leaveDate'] === $slot['lessonDate']) === null,
+        ));
         usort($slots, static fn (array $a, array $b): int => [$a['lessonDate'], $a['startTime'], $a['teacherId']] <=> [$b['lessonDate'], $b['startTime'], $b['teacherId']]);
 
         return $slots;
@@ -219,7 +225,7 @@ final class FakeSqlQuery implements SqlQueryInterface
 
         return match ($sqlId) {
             'guardian_add' => $this->insert('guardian', ['guardianId' => $v['guardianId'], 'guardianName' => $v['guardianName'], 'guardianPhone' => $v['guardianPhone']], ['guardianPhone']),
-            'student_add' => $this->insert('student', ['studentId' => $v['studentId'], 'studentName' => $v['studentName'], 'guardianId' => $v['guardianId'], 'enrolledOn' => $v['enrolledOn'], 'withdrawnOn' => null], ['guardianId', 'studentName']),
+            'student_add' => $this->insert('student', ['studentId' => $v['studentId'], 'studentName' => $v['studentName'], 'guardianId' => $v['guardianId'], 'enrolledOn' => $v['enrolledOn'], 'withdrawnOn' => null], ['guardianId', 'studentName', 'withdrawnOn']),
             'lesson_assign' => $this->assignLesson($v),
             'lesson_stop' => $this->update('studentLesson', static fn (array $r): bool => $r['studentId'] === $v['studentId'] && $r['untilDate'] === null, ['untilDate' => $v['untilDate']]),
             'student_withdraw' => $this->update('student', static fn (array $r): bool => $r['studentId'] === $v['studentId'] && $r['withdrawnOn'] === null, ['withdrawnOn' => $v['withdrawnOn']]),

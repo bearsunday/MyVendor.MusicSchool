@@ -10,9 +10,10 @@ use Music\School\Types;
 use function array_filter;
 use function array_map;
 use function array_values;
+use function usort;
 
 /**
- * The children of one guardian, in registration order.
+ * The children of one guardian, in registration order, those who have withdrawn last.
  *
  * @psalm-import-type Row from Types
  */
@@ -26,10 +27,13 @@ final readonly class GuardianStudents
     /** @return list<Row> */
     public function of(string $guardianId): array
     {
-        return array_values(array_filter(
+        $children = array_values(array_filter(
             $this->people->students(),
             static fn (array $student): bool => $student['guardianId'] === $guardianId,
         ));
+        usort($children, static fn (array $a, array $b): int => ($a['withdrawnOn'] !== null) <=> ($b['withdrawnOn'] !== null));
+
+        return $children;
     }
 
     /**

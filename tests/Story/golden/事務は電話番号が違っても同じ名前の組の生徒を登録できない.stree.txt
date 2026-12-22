@@ -1,0 +1,25 @@
+link_request get 'app://self/students#link=self:doRegisterStudent'
+├── uri: app://self/students
+├── method: GET
+├── links[0]: self:doRegisterStudent
+├── resource_request get 'app://self/students'
+│   ├── uri: app://self/students
+│   ├── method: GET
+│   ├── replayable: true
+│   └── close resource_response
+│       ├── code: 200
+│       └── durationMs: [volatile]
+├── resource_request post 'app://self/students?studentName=%E7%94%B0%E4%B8%AD+%E3%81%93%E3%81%86%E3%81%8D&guardianName=%E7%94%B0%E4%B8%AD+%E4%B8%80%E9%83%8E&guardianPhone=080-0000-0000&password=%5BFILTERED%5D' [not replayable]
+│   ├── uri: app://self/students
+│   ├── method: POST
+│   ├── params.studentName: 田中 こうき
+│   ├── params.guardianName: 田中 一郎
+│   ├── params.guardianPhone: 080-0000-0000
+│   ├── params.password: [FILTERED]
+│   ├── replayable: false
+│   └── close resource_response
+│       ├── code: 409
+│       └── durationMs: [volatile]
+└── close link_response
+    ├── code: 409
+    └── durationMs: [volatile]

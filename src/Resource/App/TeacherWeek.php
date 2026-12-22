@@ -14,9 +14,6 @@ use Music\School\Service\Auth\TeacherUser;
 use Music\School\Service\Dates;
 use Music\School\Service\TeacherLessons;
 
-use function checkdate;
-use function preg_match;
-
 #[NoHttpCache]
 class TeacherWeek extends ResourceObject
 {
@@ -40,15 +37,10 @@ class TeacherWeek extends ResourceObject
     #[JsonSchema(schema: 'teacherWeek.json')]
     public function onGet(string $week = ''): static
     {
-        $monday = $this->dates->weekStart($this->isDate($week) ? $week : $this->dates->today());
+        $monday = $this->dates->weekStart($this->dates->isDate($week) ? $week : $this->dates->today());
         $last = $this->dates->weekStart($this->dates->horizon());
         $this->body = $this->lessons->week($this->actor->teacher()->teacherId, $monday > $last ? $last : $monday);
 
         return $this;
-    }
-
-    private function isDate(string $date): bool
-    {
-        return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $m) === 1 && checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
     }
 }

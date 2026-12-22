@@ -33,6 +33,11 @@ final readonly class MakeupPolicy
      */
     public function lessonConflict(array $lesson): string|null
     {
+        $withdrawnOn = array_column($this->people->students(), 'withdrawnOn', 'studentId');
+        if (($withdrawnOn[(string) $lesson['studentId']] ?? null) !== null) {
+            return '退会した生徒は、振替を予約できません';
+        }
+
         if ($lesson['lessonStatus'] === 'scheduled') {
             return '休みの連絡がないレッスンは、振替の対象になりません';
         }

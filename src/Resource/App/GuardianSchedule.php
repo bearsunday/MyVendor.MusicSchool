@@ -9,6 +9,7 @@ use BEAR\Resource\Annotation\JsonSchema;
 use BEAR\Resource\Annotation\Link;
 use BEAR\Resource\ResourceObject;
 use Music\School\Attribute\RequiredRole;
+use Music\School\Query\ScheduleQueryInterface;
 use Music\School\Service\Auth\Actor;
 use Music\School\Service\Auth\GuardianUser;
 use Music\School\Service\Dates;
@@ -16,7 +17,9 @@ use Music\School\Service\GuardianStudents;
 use Music\School\Service\LessonCalendar;
 use Music\School\Service\Responder;
 
+use function array_column;
 use function array_map;
+use function in_array;
 
 #[NoHttpCache]
 class GuardianSchedule extends ResourceObject
@@ -25,6 +28,7 @@ class GuardianSchedule extends ResourceObject
         private readonly Actor $actor,
         private readonly GuardianStudents $students,
         private readonly LessonCalendar $calendar,
+        private readonly ScheduleQueryInterface $schedule,
         private readonly Dates $dates,
         private readonly Responder $responder,
     ) {
@@ -48,7 +52,8 @@ class GuardianSchedule extends ResourceObject
             return $this->responder->forbidden($this);
         }
 
-        $lessons = $this->calendar->forStudent($student['studentId'], $this->dates->today(), $this->dates->horizon());
+        $lessons = $student['withdrawnOn'] === null ? $this->calendar->forStudent($student['studentId'], $this->dates->today(), $this->dates->horizon()) : [];
+        $madeUp = array_column($this->schedule->bookings(), 'originLessonId');
         $this->body = [
             'students' => $this->students->tabs($this->students->of($guardian->guardianId)),
             'studentId' => $student['studentId'],
@@ -61,7 +66,7 @@ class GuardianSchedule extends ResourceObject
                 'teacherName' => $lesson['teacherName'],
                 'lessonKind' => $lesson['lessonKind'],
                 'lessonStatus' => $lesson['lessonStatus'],
-            ] + ($lesson['lessonStatus'] === 'scheduled' ? [] : ['makeupUntil' => $this->dates->addDays($lesson['lessonDate'], Dates::MAKEUP_DAYS)]), $lessons),
+            ] + ($lesson['lessonStatus'] === 'scheduled' || in_array($lesson['lessonId'], $madeUp, true) ? [] : ['makeupUntil' => $this->dates->addDays($lesson['lessonDate'], Dates::MAKEUP_DAYS)]), $lessons),
         ];
 
         return $this;

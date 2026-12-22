@@ -62,6 +62,10 @@ class RecitalEntry extends ResourceObject
             return $this->responder->seeOther($this, $location);
         }
 
+        if ($student['withdrawnOn'] !== null) {
+            return $this->responder->conflict($this, '退会した生徒は、発表会に申し込めません');
+        }
+
         if (count($entries) >= $recital['capacity'] || ! $this->command->apply($recitalId, $student['studentId'])->isAffected()) {
             return $this->responder->conflict($this, self::FULL);
         }

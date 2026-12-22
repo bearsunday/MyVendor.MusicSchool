@@ -48,7 +48,7 @@
       <?php endif ?>
     <?php endif ?>
 </p>
-    <?php if (isset($lesson['attendance'])): ?>
+    <?php if ($this->started($lesson['lessonDate'], $lesson['startTime'])): ?>
 <div class="week-actions">
       <?php if (isset($lesson['notebookWritten'])): ?>
 <a href="/lesson-note?lessonId={{h $lesson['lessonId'] }}" class="goLessonNote button-link button-link-quiet" title="連絡帳を書く画面を開く">連絡帳を書く画面を開く</a>
@@ -56,7 +56,7 @@
 <form method="post" action="/attendance" class="doRecordAttendance form-inline">
 {{= csrfField() }}
 <input type="hidden" name="lessonId" value="{{h $lesson['lessonId'] }}" class="lessonId">
-<label>出欠 <select name="attendance" class="attendance"><option value="present"<?= $lesson['attendance'] === 'present' ? ' selected' : '' ?>>{{h word('attendance', 'present') }}</option><option value="absent"<?= $lesson['attendance'] === 'absent' ? ' selected' : '' ?>>{{h word('attendance', 'absent') }}</option></select></label>
+<label>出欠 <select name="attendance" class="attendance"><option value="present"<?= ($lesson['attendance'] ?? '') === 'present' ? ' selected' : '' ?>>{{h word('attendance', 'present') }}</option><option value="absent"<?= ($lesson['attendance'] ?? '') === 'absent' ? ' selected' : '' ?>>{{h word('attendance', 'absent') }}</option></select></label>
 <button type="submit" title="出欠を書く" class="button-quiet">出欠を書く</button></form>
 </div>
     <?php endif ?>
