@@ -11,4 +11,5 @@ A small music school's tool for guardians, teachers and the office: weekly lesso
 - [Story Docs](storydoc/) — every story run against the app, with a screenshot of each screen and the ALPS diagram of its flow
 - [ALPS diagram](alps.html) — the app's vocabulary and transitions
 - [Flows](tags.html) — one flow per story
+- [Wireframes](mock/) — one page per state, with each part labelled with its ALPS id
 - [Repository](https://github.com/bearsunday/MyVendor.MusicSchool)
