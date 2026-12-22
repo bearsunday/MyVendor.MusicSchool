@@ -38,16 +38,18 @@
     <?php if (isset($lesson['makeupUntil'])): ?>
 <p class="item-note">振替の期限 <time class="makeupUntil" datetime="{{h $lesson['makeupUntil'] }}">{{= render('partial/Day', ['date' => $lesson['makeupUntil']]) }}</time></p>
 <p class="item-actions"><a href="/makeup-slots?lessonId={{h $lesson['lessonId'] }}" class="goMakeupSlots button-link" title="振替の空き枠を見る">振替の空き枠を見る</a></p>
-    <?php elseif ($lesson['lessonKind'] === 'makeup'): ?>
+    <?php elseif ($lesson['lessonStatus'] === 'scheduled' && ! $this->started($lesson['lessonDate'], $lesson['startTime'])): ?>
+      <?php if ($lesson['lessonKind'] === 'makeup'): ?>
 <form method="post" action="/makeup-booking" class="doCancelMakeup item-actions">
 {{= csrfField() }}
 <input type="hidden" name="lessonId" value="{{h $lesson['lessonId'] }}" class="lessonId">
 <button type="submit" title="振替を取り消す" class="button-undo">振替を取り消す</button></form>
-    <?php elseif ($lesson['lessonKind'] === 'regular'): ?>
+      <?php elseif ($lesson['lessonKind'] === 'regular'): ?>
 <form method="post" action="/lesson-absence" class="doReportAbsence item-actions">
 {{= csrfField() }}
 <input type="hidden" name="lessonId" value="{{h $lesson['lessonId'] }}" class="lessonId">
 <button type="submit" title="レッスンを休むと連絡する" class="button-quiet">レッスンを休むと連絡する</button></form>
+      <?php endif ?>
     <?php endif ?>
 </div>
 </li>

@@ -13,7 +13,6 @@ use Music\School\Query\PeopleCommandInterface;
 use Music\School\Query\PeopleQueryInterface;
 use Music\School\Service\Auth\OfficeUser;
 use Music\School\Service\Dates;
-use Music\School\Service\GuardianStudents;
 use Music\School\Service\IdGeneratorInterface;
 use Music\School\Service\PageSlicer;
 use Music\School\Service\Responder;
@@ -31,7 +30,6 @@ class Students extends ResourceObject
 {
     public function __construct(
         private readonly StudentRoster $roster,
-        private readonly GuardianStudents $guardianStudents,
         private readonly PeopleQueryInterface $people,
         private readonly PeopleCommandInterface $command,
         private readonly IdGeneratorInterface $ids,
@@ -97,15 +95,14 @@ class Students extends ResourceObject
             return $this->responder->conflict($this, '保護者の電話番号が初めてなので、パスワードを 8 文字以上で書いてください');
         }
 
-        $guardianId = $guardian['guardianId'] ?? $this->ids->next('g');
-        if ($guardian !== null) {
-            foreach ($this->guardianStudents->of($guardianId) as $child) {
-                if ($child['studentName'] === $studentName) {
-                    return $this->responder->conflict($this, 'その生徒はすでに登録されています');
-                }
+        $names = [$studentName, $guardian['guardianName'] ?? $guardianName];
+        foreach ($this->roster->all() as $student) {
+            if ($student['withdrawnOn'] === null && $names === [$student['studentName'], $student['guardianName']]) {
+                return $this->responder->conflict($this, 'その生徒はすでに登録されています');
             }
         }
 
+        $guardianId = $guardian['guardianId'] ?? $this->ids->next('g');
         $studentId = $this->ids->next('st');
         try {
             if ($guardian === null) {

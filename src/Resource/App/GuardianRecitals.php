@@ -16,10 +16,12 @@ use Music\School\Service\Dates;
 use Music\School\Service\GuardianStudents;
 use Music\School\Service\Responder;
 
+use function array_column;
 use function array_filter;
 use function array_map;
 use function array_values;
 use function count;
+use function in_array;
 use function substr;
 use function usort;
 
@@ -48,12 +50,14 @@ class GuardianRecitals extends ResourceObject
             return $this->responder->forbidden($this);
         }
 
+        $entries = $this->query->entries();
+        $applied = array_column(array_filter($entries, static fn (array $entry): bool => $entry['studentId'] === $student['studentId']), 'recitalId');
         $recitals = array_values(array_filter(
             $this->query->recitals(),
-            fn (array $recital): bool => substr($recital['recitalAt'], 0, 10) >= $this->dates->today(),
+            fn (array $recital): bool => substr($recital['recitalAt'], 0, 10) >= $this->dates->today()
+                && ($student['withdrawnOn'] === null || in_array($recital['recitalId'], $applied, true)),
         ));
         usort($recitals, static fn (array $a, array $b): int => [$a['recitalAt'], $a['recitalId']] <=> [$b['recitalAt'], $b['recitalId']]);
-        $entries = $this->query->entries();
         $this->body = [
             'students' => $this->students->tabs($this->students->of($guardian->guardianId)),
             'studentId' => $student['studentId'],

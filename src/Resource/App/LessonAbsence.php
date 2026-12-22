@@ -14,6 +14,7 @@ use Music\School\Service\Auth\GuardianUser;
 use Music\School\Service\Dates;
 use Music\School\Service\LessonCalendar;
 use Music\School\Service\Responder;
+use Music\School\Service\StudentRoster;
 
 use function rawurlencode;
 
@@ -23,6 +24,7 @@ class LessonAbsence extends ResourceObject
     public function __construct(
         private readonly Actor $actor,
         private readonly LessonCalendar $calendar,
+        private readonly StudentRoster $roster,
         private readonly ScheduleCommandInterface $schedule,
         private readonly Dates $dates,
         private readonly Responder $responder,
@@ -48,6 +50,10 @@ class LessonAbsence extends ResourceObject
 
         if ($this->dates->started($lesson['lessonDate'], $lesson['startTime'])) {
             return $this->responder->conflict($this, '始まったレッスンは休めません');
+        }
+
+        if (($this->roster->find((string) $lesson['studentId'])['withdrawnOn'] ?? null) !== null) {
+            return $this->responder->conflict($this, '退会した生徒は、休みの連絡ができません');
         }
 
         $this->schedule->reportAbsence($lessonId, $this->dates->timestamp());

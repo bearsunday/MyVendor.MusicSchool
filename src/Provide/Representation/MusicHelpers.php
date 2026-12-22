@@ -7,7 +7,7 @@ namespace Music\School\Provide\Representation;
 use BEAR\Csrf\Html\CsrfHiddenInput;
 use Music\School\Query\PeopleQueryInterface;
 use Music\School\Service\Auth\Home;
-use Music\School\Service\ClockInterface;
+use Music\School\Service\Dates;
 use Music\School\Types;
 use Qiq\Helper\Html\HtmlHelpers;
 
@@ -32,7 +32,7 @@ final class MusicHelpers extends HtmlHelpers
         private readonly CsrfHiddenInput $csrfHiddenInput,
         private readonly Home $home,
         private readonly PeopleQueryInterface $people,
-        private readonly ClockInterface $clock,
+        private readonly Dates $dates,
     ) {
         parent::__construct();
     }
@@ -78,6 +78,11 @@ final class MusicHelpers extends HtmlHelpers
     /** Today in the classroom's time, `YYYY-MM-DD`. */
     public function today(): string
     {
-        return $this->clock->now()->format('Y-m-d');
+        return $this->dates->today();
+    }
+
+    public function started(string $lessonDate, string $startTime): bool
+    {
+        return $this->dates->started($lessonDate, $startTime);
     }
 }

@@ -57,7 +57,7 @@
 | `lessonId` | 毎週のレッスンは `s-<studentId>-<日付>`、振替は `m-<slotId>`、体験は `t-<trialRequestId>`。日付ごとの毎週のレッスンは保存せず、`student_lessons` の曜日から毎回導く。休み・出欠・連絡帳・返事は `lessonId` を鍵に保存する。 |
 | 時刻 | 日付と時刻は教室の日本の時刻のまま、日付（`YYYY-MM-DD`）と時刻（`HH:MM`）で持つ。記録した日時（`created_at`）だけ UTC。「今日」「今」は `ClockInterface` を注入して取り、テストでは固定する。 |
 | 重なりの判定 | 講師の時間は、毎週のレッスン・空き枠・振替・体験・休みの日の 5 つが同じ時間を使わない。DB の一意索引で守れるもの（`uq_lessons_active_time`・`uq_slots_time`・`uq_bookings_slot`）は索引に任せ、種類をまたぐ重なりは 1 つのトランザクションの中で SQL で調べる。 |
-| 退会 | `student_lessons.until_date` に今日を入れる（行は消さない）。有効な行だけに一意索引（`WHERE until_date IS NULL`）を張るので、空いた時間に別の生徒を入れられる。今日より後の振替の予約は消して枠を空き枠に戻す。 |
+| 退会 | `student_lessons.until_date` に今日を入れる（行は消さない）。有効な行だけに一意索引（`WHERE until_date IS NULL`）を張るので、空いた時間に別の生徒を入れられる。`students` の名前の一意索引も在籍中の行だけ（`uq_students_active_name`）なので、登録し直せる。今日より後の振替の予約は消して枠を空き枠に戻す。 |
 | 休みの連絡 | `lesson_absences(lesson_id)` に入れる。始まった後、振替のレッスン、すでに休みのレッスンへの 2 回目（同じ結果）を区別する。連絡なしで休んだレッスンは、出欠が `absent` で `lesson_absences` が無い。 |
 | 講師の休み | `teacher_leaves(teacher_id, leave_date)`。その日のレッスンは導くときに `teacherLeave` にする。予約済みの振替はその日の `bookings` を消して `teacherLeave` として残し、もう一度振替を選べる。予約のない空き枠は消す。 |
 | 振替の対象 | `lessonStatus` が `absentReported` か `teacherLeave` のレッスン。期限は日付から 14 日（`makeupUntil`）。1 つのレッスンに予約は 1 つ（`uq_bookings_origin`）。 |
@@ -129,7 +129,7 @@
 | `doOfferSlot` | `SlotCommandInterface::offer()` → `slot_offer` | `UNIQUE(teacher_id, slot_date, start_time)`、ほかの 4 種類との重なりはトランザクションで調べる | 同じ結果 |
 | `doWithdrawSlot` | `SlotCommandInterface::withdraw()` → `slot_withdraw` | 予約のある枠は消さない（`WHERE NOT EXISTS`） | 同じ結果（無ければ 404 にしない） |
 | `doRegisterLeave` | `LeaveCommandInterface::register()` → `leave_register`、`slot_delete_unbooked`、`makeup_cancel_by_leave` | `PK(teacher_id, leave_date)` | 同じ結果 |
-| `doRegisterStudent` | `StudentCommandInterface::register()` → `student_register`、`guardian_add` | `guardians.phone` が一意、`UNIQUE(guardian_id, name)` | 409 |
+| `doRegisterStudent` | `StudentCommandInterface::register()` → `student_register`、`guardian_add` | `guardians.phone` が一意、在籍中の行だけの `UNIQUE(guardian_id, name)` | 409 |
 | `doAssignLesson` | `LessonCommandInterface::assign()` → `lesson_assign` | 有効な行の `UNIQUE(student_id)` と `UNIQUE(teacher_id, weekday, start_time)`（`WHERE until_date IS NULL`） | 409 |
 | `doStopLessons` | `LessonCommandInterface::stop()` → `lesson_stop`、`makeup_cancel_future` | `until_date` を今日にする。すでに止めてあれば変えない | 同じ結果 |
 | `doAssignTrial` | `TrialCommandInterface::assign()` → `trial_assign` | 講師の時間の重なりをトランザクションで調べる | 同じ内容なら同じ結果 |

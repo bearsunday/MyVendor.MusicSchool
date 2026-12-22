@@ -12,7 +12,11 @@ interface ScheduleQueryInterface
     #[DbQuery('leave_list')]
     public function leaves(): array;
 
-    /** @return list<array<string, mixed>> */
+    /**
+     * Without the unbooked slots of a day the teacher is on leave.
+     *
+     * @return list<array<string, mixed>>
+     */
     #[DbQuery('slot_list')]
     public function slots(): array;
 

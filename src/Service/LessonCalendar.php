@@ -11,8 +11,8 @@ use Music\School\Types;
 use function array_column;
 use function array_key_exists;
 use function in_array;
-use function preg_replace;
 use function str_starts_with;
+use function substr;
 use function usort;
 
 /**
@@ -45,12 +45,14 @@ final readonly class LessonCalendar
     /** @return Lesson|null */
     public function find(string $lessonId): array|null
     {
-        $from = match ($lessonId[0] ?? '') {
-            's' => (string) preg_replace('/^s-.+-(\d{4}-\d{2}-\d{2})$/', '$1', $lessonId),
-            default => '2000-01-01',
-        };
-        $to = $from === '2000-01-01' ? '2999-12-31' : $from;
-        foreach ($this->build($from, $to, static fn (array $lesson): bool => $lesson['lessonId'] === $lessonId, str_starts_with($lessonId, 's')) as $lesson) {
+        $isWeekly = str_starts_with($lessonId, 's-');
+        $date = substr($lessonId, -10);
+        if ($isWeekly && ! $this->dates->isDate($date)) {
+            return null;
+        }
+
+        [$from, $to] = $isWeekly ? [$date, $date] : ['2000-01-01', '2999-12-31'];
+        foreach ($this->build($from, $to, static fn (array $lesson): bool => $lesson['lessonId'] === $lessonId, $isWeekly) as $lesson) {
             return $lesson;
         }
 
