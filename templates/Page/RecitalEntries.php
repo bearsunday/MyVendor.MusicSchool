@@ -34,6 +34,6 @@
 </ul>
 <button type="submit" title="出演順を決める">出演順を決める</button></form>
 <?php endif ?>
-<nav class="page-links"><a href="/recitals" class="goOfficeRecitals" title="発表会の一覧を見る">発表会の一覧を見る</a></nav>
+<nav class="page-links"><a href="/recitals" class="goOfficeRecitals" title="発表会の一覧を見る">発表会の管理</a></nav>
 </section>
 <?php endif ?>
